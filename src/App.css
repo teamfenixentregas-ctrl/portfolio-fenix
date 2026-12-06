@@ -1,1 +1,32 @@
+* {
+  box-sizing: border-box;
+}
 
+body {
+  margin: 0;
+  background: #080808;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+
+.portfolio {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 30px;
+  text-align: center;
+}
+
+.portfolio p:first-child {
+  justify-content: center;
+  font-size: clamp(32px, 6vw, 65px);
+  font-weight: 800;
+  margin-bottom: 20px;
+}
+
+.subtitle {
+  color: #999;
+  font-size: 18px;
+}
