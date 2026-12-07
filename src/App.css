@@ -29,3 +29,23 @@
   justify-content: flex-end;
   text-align: right;
 }
+
+html,
+body,
+#root {
+  min-height: 100%;
+  background-color: #080808 !important;
+  color: #ffffff !important;
+}
+
+.portfolio {
+  background-color: #080808 !important;
+  color: #ffffff !important;
+}
+
+.title-top p,
+.title-bottom p,
+.title-top span,
+.title-bottom span {
+  color: #ffffff !important;
+}
