@@ -2,50 +2,99 @@ import { useState, useEffect } from 'react';
 import BlurText from './components/BlurText';
 import './App.css';
 
+const integrantes = [
+  {
+    nombre: 'Matías',
+    descripcion: 'Diseño y desarrollo creativo del proyecto.',
+    foto: '/foto_1.jpg',
+    invertido: false
+  },
+  {
+    nombre: 'Lucía',
+    descripcion: 'Comunicación y desarrollo de ideas.',
+    foto: '/foto_2.jpg',
+    invertido: true
+  },
+  {
+    nombre: 'Santiago',
+    descripcion: 'Programación y soluciones digitales.',
+    foto: '/foto_3.jpg',
+    invertido: false
+  },
+  {
+    nombre: 'Valentina',
+    descripcion: 'Identidad visual y creatividad.',
+    foto: '/foto_4.jpg',
+    invertido: true
+  }
+];
+
 function App() {
   const [showSecond, setShowSecond] = useState(false);
 
   useEffect(() => {
-    const timer = setTimeout(() => {
-      setShowSecond(true);
-    }, 1800);
-
+    const timer = setTimeout(() => setShowSecond(true), 1800);
     return () => clearTimeout(timer);
   }, []);
 
   return (
-    <main className="portfolio">
-
-      <div className="title-top">
-        <BlurText
-          text="De la nada"
-          delay={120}
-          animateBy="words"
-          direction="top"
-          threshold={0.1}
-          stepDuration={0.5}
-          blur={10}
-          trigger="load"
-        />
-      </div>
-
-      {showSecond && (
-        <div className="title-bottom">
+    <main>
+      <section className="portfolio">
+        <div className="title-top">
           <BlurText
-            text="Podés hacer todo"
+            text="De la nada"
             delay={120}
             animateBy="words"
             direction="top"
-            threshold={0.1}
             stepDuration={0.5}
             blur={10}
             trigger="load"
           />
         </div>
-      )}
 
+        <div className="title-bottom">
+          {showSecond && (
+            <BlurText
+              text="Podés hacer todo"
+              delay={120}
+              animateBy="words"
+              direction="top"
+              stepDuration={0.5}
+              blur={10}
+              trigger="load"
+            />
+          )}
+        </div>
+      </section>
+
+      <section className="team">
+        <h2>Nuestro equipo</h2>
+
+        <div className="team-grid">
+          {integrantes.map((integrante, index) => (
+            <article
+              className={`member ${
+                integrante.invertido ? 'reverse' : ''
+              }`}
+              key={index}
+            >
+              <img
+                src={integrante.foto}
+                alt={`Foto de ${integrante.nombre}`}
+              />
+
+              <div className="member-info">
+                <h3>{integrante.nombre}</h3>
+                <p>{integrante.descripcion}</p>
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
     </main>
   );
 }
+
+export default App;
 
 export default App;
