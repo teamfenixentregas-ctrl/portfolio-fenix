@@ -1,32 +1,19 @@
-* {
-  box-sizing: border-box;
-}
-
-body {
-  margin: 0;
-  background: #080808;
-  color: white;
-  font-family: Arial, sans-serif;
-}
-
-.portfolio {
-  min-height: 100vh;
-  width: 100%;
-  position: relative;
-  padding: 60px;
-  overflow: hidden;
-}
-
 .title-top {
   position: absolute;
   top: 15%;
   left: 8%;
+  width: 84%;
+  display: flex;
+  justify-content: flex-start;
 }
 
 .title-bottom {
   position: absolute;
   bottom: 15%;
   right: 8%;
+  width: 84%;
+  display: flex;
+  justify-content: flex-end;
 }
 
 .title-top p,
@@ -35,8 +22,10 @@ body {
   font-weight: 800;
   margin: 0;
   line-height: 1.1;
+  width: fit-content;
 }
 
 .title-bottom p {
+  justify-content: flex-end;
   text-align: right;
 }
