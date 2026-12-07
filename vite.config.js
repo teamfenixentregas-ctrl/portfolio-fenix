@@ -7,4 +7,10 @@ export default defineConfig({
   base: process.env.VERCEL
     ? '/'
     : '/portfolio-fenix/',
+
+  server: {
+    allowedHosts: [
+      'sb-yxlts16ji7uj.vercel.run'
+    ]
+  }
 });
