@@ -16,7 +16,7 @@ function App() {
       />
 
       <p className="subtitle">
-        Un espacio creativo construido con React Bits.
+        de la nada, podes hacer todo.
       </p>
 
     </main>
