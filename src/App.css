@@ -11,22 +11,32 @@ body {
 
 .portfolio {
   min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  padding: 30px;
-  text-align: center;
+  width: 100%;
+  position: relative;
+  padding: 60px;
+  overflow: hidden;
 }
 
-.portfolio p:first-child {
-  justify-content: center;
-  font-size: clamp(32px, 6vw, 65px);
+.title-top {
+  position: absolute;
+  top: 15%;
+  left: 8%;
+}
+
+.title-bottom {
+  position: absolute;
+  bottom: 15%;
+  right: 8%;
+}
+
+.title-top p,
+.title-bottom p {
+  font-size: clamp(38px, 7vw, 85px);
   font-weight: 800;
-  margin-bottom: 20px;
+  margin: 0;
+  line-height: 1.1;
 }
 
-.subtitle {
-  color: #999;
-  font-size: 18px;
+.title-bottom p {
+  text-align: right;
 }
