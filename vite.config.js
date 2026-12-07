@@ -10,7 +10,7 @@ export default defineConfig(({ command }) => ({
     strictPort: true,
     allowedHosts: [
       'workspace-mpuoq7tt-b1ad95ab2fc92362.v0.build',
-      'sb-yxlts16ji7uj.vercel.run',
+      'sb-menn3ixyo5cg.vercel.run',
     ],
   },
 }));
