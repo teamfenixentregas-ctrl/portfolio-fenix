@@ -1,3 +1,37 @@
+/* CONFIGURACION GENERAL */
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: #080808;
+  color: #ffffff;
+  font-family: Arial, sans-serif;
+}
+
+#root {
+  min-height: 100vh;
+  background: #080808;
+}
+
+/* PRIMERA SECCION - PRESENTACION */
+
+.portfolio {
+  min-height: 100vh;
+  width: 100%;
+  position: relative;
+  padding: 60px;
+  overflow: hidden;
+  background: #080808;
+  color: #ffffff;
+}
+
 .title-top {
   position: absolute;
   top: 15%;
@@ -23,6 +57,7 @@
   margin: 0;
   line-height: 1.1;
   width: fit-content;
+  color: #ffffff;
 }
 
 .title-bottom p {
@@ -30,33 +65,13 @@
   text-align: right;
 }
 
-html,
-body,
-#root {
-  min-height: 100%;
-  background-color: #080808 !important;
-  color: #ffffff !important;
-}
-
-.portfolio {
-  background-color: #080808 !important;
-  color: #ffffff !important;
-}
-
-.title-top p,
-.title-bottom p,
-.title-top span,
-.title-bottom span {
-  color: #ffffff !important;
-}
-
-/* SECCION DE INTEGRANTES */
+/* SEGUNDA SECCION - INTEGRANTES */
 
 .team {
   min-height: 100vh;
   width: 100%;
   background: #080808;
-  color: white;
+  color: #ffffff;
   padding: 65px 8%;
   display: flex;
   flex-direction: column;
@@ -79,6 +94,8 @@ body,
   width: 100%;
   margin: 0 auto;
 }
+
+/* TARJETAS DE INTEGRANTES */
 
 .member {
   display: flex;
@@ -108,14 +125,17 @@ body,
 .member-info h3 {
   font-size: 22px;
   margin: 0 0 8px;
+  color: #ffffff;
 }
 
 .member-info p {
-  color: #999;
+  color: #999999;
   font-size: 14px;
   line-height: 1.5;
   margin: 0;
 }
+
+/* ALINEACION DE FILAS 2 Y 4 */
 
 .member.reverse .member-info {
   text-align: right;
@@ -124,8 +144,16 @@ body,
 /* ADAPTACION PARA CELULARES */
 
 @media (max-width: 650px) {
+  .portfolio {
+    padding: 30px;
+  }
+
   .team {
     padding: 45px 5%;
+  }
+
+  .team h2 {
+    margin-bottom: 35px;
   }
 
   .team-grid {
@@ -136,5 +164,13 @@ body,
   .member img {
     width: 95px;
     height: 115px;
+  }
+
+  .member-info h3 {
+    font-size: 19px;
+  }
+
+  .member-info p {
+    font-size: 13px;
   }
 }
