@@ -23,8 +23,7 @@ function WebProjects() {
     <section className="web-projects" id="proyectos-web">
 
       <div className="web-projects-heading">
-        <p>NUESTROS PROYECTOS</p>
-        <h2>Diseñamos experiencias digitales.</h2>
+        <h2>Páginas Web</h2>
       </div>
 
       <div className="web-projects-grid">
