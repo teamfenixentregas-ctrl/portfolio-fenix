@@ -1,0 +1,398 @@
+/* OCTAVA SECCION - MODELOS 3D */
+
+.model-gallery {
+  width: 100%;
+  min-height: 100vh;
+
+  background: #080808;
+  color: white;
+
+  padding: 110px 8%;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+
+  overflow: hidden;
+}
+
+/* TITULO */
+
+.model-gallery-heading {
+  text-align: center;
+  margin-bottom: 55px;
+}
+
+.model-gallery-heading p {
+  font-size: 12px;
+  letter-spacing: 5px;
+  color: #888;
+  margin-bottom: 18px;
+}
+
+.model-gallery-heading h2 {
+  font-size: clamp(32px, 4vw, 50px);
+  font-weight: 800;
+  margin: 0;
+}
+
+/* CONTENEDOR DEL TELEVISOR */
+
+.model-tv-container {
+  width: 100%;
+  max-width: 1100px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* IMAGEN DEL TELEVISOR */
+
+.model-tv-stage {
+  position: relative;
+
+  width: 100%;
+  aspect-ratio: 16 / 9;
+}
+
+.model-tv-frame {
+  position: absolute;
+  inset: 0;
+
+  z-index: 2;
+
+  display: block;
+  width: 100%;
+  height: 100%;
+
+  object-fit: contain;
+
+  pointer-events: none;
+}
+
+/* PANTALLA DEL TELEVISOR */
+
+.model-tv-screen {
+  position: absolute;
+
+  /* AJUSTAR ESTAS MEDIDAS SEGUN TV_1.PNG */
+
+  left: 18%;
+  top: 12%;
+
+  width: 64%;
+  height: 72%;
+
+  z-index: 1;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  overflow: hidden;
+}
+
+/* MODELO GIF */
+
+.model-tv-gif {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: contain;
+
+  cursor: pointer;
+}
+
+/* FLECHAS DEL TELEVISOR */
+
+.model-tv-arrow {
+  position: absolute;
+
+  top: 50%;
+  transform: translateY(-50%);
+
+  z-index: 4;
+
+  width: 65px;
+  height: 85%;
+
+  border: none;
+  background: transparent;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  cursor: pointer;
+
+  transition: background 0.3s ease;
+}
+
+.model-tv-arrow.left {
+  left: 0;
+}
+
+.model-tv-arrow.right {
+  right: 0;
+}
+
+/* LINEAS DE LAS FLECHAS */
+
+.model-tv-arrow span {
+  display: block;
+
+  width: 25px;
+  height: 25px;
+
+  border-top: 3px solid white;
+  border-right: 3px solid white;
+
+  transition:
+    transform 0.3s ease,
+    border-color 0.3s ease;
+}
+
+.model-tv-arrow.left span {
+  transform: rotate(-135deg);
+}
+
+.model-tv-arrow.right span {
+  transform: rotate(45deg);
+}
+
+.model-tv-arrow:hover span {
+  border-color: #aaaaaa;
+}
+
+.model-tv-arrow.left:hover span {
+  transform: translateX(-5px) rotate(-135deg);
+}
+
+.model-tv-arrow.right:hover span {
+  transform: translateX(5px) rotate(45deg);
+}
+
+/* CONTADOR */
+
+.model-counter {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 15px;
+
+  margin-top: 20px;
+
+  color: #999;
+  font-size: 13px;
+  letter-spacing: 3px;
+}
+
+.model-counter span:first-child {
+  color: white;
+}
+
+.model-counter-line {
+  width: 55px;
+  height: 1px;
+  background: #555;
+}
+
+/* TEXTO INFORMATIVO */
+
+.model-hint {
+  margin-top: 15px;
+
+  color: #777;
+  font-size: 12px;
+  letter-spacing: 1px;
+
+  text-align: center;
+}
+
+/* VENTANA AMPLIADA */
+
+.model-modal {
+  position: fixed;
+  inset: 0;
+
+  z-index: 99999;
+
+  background: rgba(0, 0, 0, 0.97);
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  padding: 70px;
+}
+
+/* GIF AMPLIADO */
+
+.model-modal-gif {
+  display: block;
+
+  max-width: 85vw;
+  max-height: 82vh;
+
+  width: auto;
+  height: auto;
+
+  object-fit: contain;
+}
+
+/* CERRAR */
+
+.model-modal-close {
+  position: absolute;
+  top: 20px;
+  right: 35px;
+
+  border: none;
+  background: none;
+
+  color: white;
+  font-size: 45px;
+
+  cursor: pointer;
+  z-index: 10;
+}
+
+/* FLECHAS DE LA VENTANA */
+
+.model-modal-arrow {
+  position: absolute;
+  top: 50%;
+
+  transform: translateY(-50%);
+
+  width: 55px;
+  height: 55px;
+
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: 50%;
+
+  background: rgba(20, 20, 20, 0.7);
+
+  color: white;
+  font-size: 40px;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  cursor: pointer;
+
+  transition: background 0.3s ease;
+}
+
+.model-modal-arrow:hover {
+  background: #333;
+}
+
+.model-modal-arrow.left {
+  left: 30px;
+}
+
+.model-modal-arrow.right {
+  right: 30px;
+}
+
+/* CONTADOR DE VENTANA */
+
+.model-modal-counter {
+  position: absolute;
+  bottom: 25px;
+
+  color: #999;
+  font-size: 13px;
+  letter-spacing: 3px;
+}
+
+/* TABLETS */
+
+@media (max-width: 800px) {
+
+  .model-gallery {
+    padding: 90px 5%;
+  }
+
+  .model-gallery-heading {
+    margin-bottom: 35px;
+  }
+
+  .model-tv-arrow {
+    width: 45px;
+  }
+
+  .model-tv-arrow span {
+    width: 17px;
+    height: 17px;
+    border-width: 2px;
+  }
+
+}
+
+/* CELULARES */
+
+@media (max-width: 550px) {
+
+  .model-gallery {
+    padding: 80px 3%;
+  }
+
+  .model-tv-stage {
+    width: 100%;
+  }
+
+  .model-tv-arrow {
+    width: 35px;
+  }
+
+  .model-tv-arrow span {
+    width: 13px;
+    height: 13px;
+  }
+
+  .model-modal {
+    padding: 45px 12px;
+  }
+
+  .model-modal-gif {
+    max-width: 94vw;
+    max-height: 75vh;
+  }
+
+  .model-modal-close {
+    top: 10px;
+    right: 15px;
+  }
+
+  .model-modal-arrow {
+    top: auto;
+    bottom: 15px;
+
+    transform: none;
+
+    width: 40px;
+    height: 40px;
+    font-size: 30px;
+  }
+
+  .model-modal-arrow.left {
+    left: 25px;
+  }
+
+  .model-modal-arrow.right {
+    right: 25px;
+  }
+
+  .model-modal-counter {
+    bottom: 28px;
+  }
+
+}
