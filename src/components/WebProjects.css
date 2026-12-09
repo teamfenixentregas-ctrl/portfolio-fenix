@@ -6,12 +6,7 @@
   width: 100%;
   min-height: 100vh;
 
-  background: linear-gradient(
-    to bottom,
-    #0d0d0d 0%,
-    #080808 18%,
-    #080808 100%
-  );
+background: #080808;
 
   color: white;
 
