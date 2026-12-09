@@ -100,30 +100,6 @@ function AccordionGallery() {
 
               <div className="accordion-panel-overlay" />
 
-              <div className="accordion-panel-content">
-
-                <span className="accordion-number">
-                  0{imagen.id}
-                </span>
-
-                <h3>{imagen.titulo}</h3>
-
-                <AnimatePresence>
-                  {active === index && (
-                    <motion.span
-                      className="accordion-view"
-                      initial={{ opacity: 0, y: 12 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      exit={{ opacity: 0, y: 8 }}
-                      transition={{ duration: 0.3 }}
-                    >
-                      Explorar identidad visual
-                    </motion.span>
-                  )}
-                </AnimatePresence>
-
-              </div>
-
             </button>
 
           </motion.article>
