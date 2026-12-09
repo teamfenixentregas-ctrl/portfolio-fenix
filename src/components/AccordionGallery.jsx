@@ -84,7 +84,9 @@ function AccordionGallery() {
 
             <button
               className="accordion-panel-trigger"
-              onClick={() => setActive(index)}
+              onMouseEnter={() => setActive(index)}
+              onFocus={() => setActive(index)}
+              onClick={() => setSelected(index)}
               aria-label={`Mostrar ${imagen.titulo}`}
               aria-expanded={active === index}
             >
@@ -115,7 +117,7 @@ function AccordionGallery() {
                       exit={{ opacity: 0, y: 8 }}
                       transition={{ duration: 0.3 }}
                     >
-                      Ver imagen completa
+                      Explorar identidad visual
                     </motion.span>
                   )}
                 </AnimatePresence>
@@ -123,16 +125,6 @@ function AccordionGallery() {
               </div>
 
             </button>
-
-            {active === index && (
-              <button
-                className="accordion-expand"
-                onClick={() => setSelected(index)}
-                aria-label={`Ampliar ${imagen.titulo}`}
-              >
-                <span>+</span>
-              </button>
-            )}
 
           </motion.article>
         ))}
