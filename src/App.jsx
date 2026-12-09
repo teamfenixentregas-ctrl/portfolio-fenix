@@ -5,6 +5,7 @@ import ReelCarousel from './components/ReelCarousel';
 import WebProjects from './components/WebProjects';
 import DesignGallery from './components/DesignGallery';
 import AccordionGallery from './components/AccordionGallery';
+import ModelGallery from './components/ModelGallery';
 import './App.css';
 
 const integrantes = [
@@ -148,6 +149,10 @@ function App() {
       {/* SEPTIMA SECCION - IDENTIDAD VISUAL */}
 
 <AccordionGallery />
+
+      {/* OCTAVA SECCION - MODELOS 3D */}
+
+<ModelGallery />
       
     </main>
   );
