@@ -1,5 +1,6 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import BlurText from './components/BlurText';
+import { motion, useScroll, useTransform } from 'motion/react';
 import './App.css';
 
 const integrantes = [
@@ -94,22 +95,38 @@ function App() {
 
       {/* TERCERA SECCION - DEMOREEL */}
 
-      <section className="demoreel">
-        <div className="demoreel-container">
-          <video
-            className="demoreel-video"
-            controls
-            preload="metadata"
-            playsInline
-          >
-            <source src="/demoreel.mp4" type="video/mp4" />
-            Tu navegador no admite la reproducción de videos.
-          </video>
-        </div>
-      </section>
+      <section className="demoreel" ref={videoSectionRef}>
+  <motion.div
+    className="demoreel-container"
+    style={{ scale: videoScale }}
+  >
+    <video
+      className="demoreel-video"
+      controls
+      preload="metadata"
+      playsInline
+    >
+      <source src="/demoreel.mp4" type="video/mp4" />
+      Tu navegador no admite la reproducción de videos.
+    </video>
+  </motion.div>
+</section>
 
     </main>
   );
+
+const videoSectionRef = useRef(null);
+
+const { scrollYProgress } = useScroll({
+  target: videoSectionRef,
+  offset: ['start end', 'center center']
+});
+
+const videoScale = useTransform(
+  scrollYProgress,
+  [0, 1],
+  [0.65, 1]
+);
 }
 
 export default App;
