@@ -38,18 +38,11 @@ function WebProjects() {
             className="web-project"
             aria-label={`Visitar ${proyecto.nombre}`}
           >
-
             <img
               src={proyecto.logo}
               alt={`Logo de ${proyecto.nombre}`}
               loading="lazy"
             />
-
-            <span className="web-project-name">
-              {proyecto.nombre}
-              <span className="external-arrow"> ↗</span>
-            </span>
-
           </a>
         ))}
 
