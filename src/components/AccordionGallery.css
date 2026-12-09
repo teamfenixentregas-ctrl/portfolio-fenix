@@ -155,43 +155,6 @@
   letter-spacing: 1px;
 }
 
-/* BOTON AMPLIAR */
-
-.accordion-expand {
-  position: absolute;
-  top: 20px;
-  right: 20px;
-
-  z-index: 5;
-
-  width: 42px;
-  height: 42px;
-
-  border: 1px solid rgba(255, 255, 255, 0.65);
-  border-radius: 50%;
-
-  background: rgba(0, 0, 0, 0.4);
-  backdrop-filter: blur(8px);
-
-  color: white;
-  font-size: 26px;
-
-  display: flex;
-  justify-content: center;
-  align-items: center;
-
-  cursor: pointer;
-
-  transition:
-    background 0.3s ease,
-    transform 0.3s ease;
-}
-
-.accordion-expand:hover {
-  background: rgba(255, 255, 255, 0.2);
-  transform: scale(1.08);
-}
-
 /* VENTANA AMPLIADA */
 
 .accordion-modal {
@@ -308,14 +271,6 @@
     left: 15px;
     bottom: 20px;
     width: calc(100% - 30px);
-  }
-
-  .accordion-expand {
-    top: 12px;
-    right: 12px;
-
-    width: 36px;
-    height: 36px;
   }
 
 }
