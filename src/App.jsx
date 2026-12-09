@@ -4,6 +4,7 @@ import BlurText from './components/BlurText';
 import ReelCarousel from './components/ReelCarousel';
 import WebProjects from './components/WebProjects';
 import DesignGallery from './components/DesignGallery';
+import AccordionGallery from './components/AccordionGallery';
 import './App.css';
 
 const integrantes = [
@@ -143,6 +144,10 @@ function App() {
       {/* SEXTA SECCION - DISEÑOS Y MOCKUPS */}
 
 <DesignGallery />
+
+      {/* SEPTIMA SECCION - IDENTIDAD VISUAL */}
+
+<AccordionGallery />
       
     </main>
   );
