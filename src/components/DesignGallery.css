@@ -213,8 +213,8 @@
   }
 
   .design-card-5 {
-    width: calc((100% - 25px) / 2);
-  }
+  width: calc((100% - 25px) / 2);
+}
 
 }
 
@@ -235,8 +235,8 @@
   }
 
   .design-card-5 {
-    width: calc((100% - 15px) / 2);
-  }
+  width: calc((100% - 15px) / 2);
+}
 
   .design-card-button {
     border-radius: 6px;
