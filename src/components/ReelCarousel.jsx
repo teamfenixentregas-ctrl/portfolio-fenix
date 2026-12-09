@@ -87,8 +87,7 @@ function ReelCarousel() {
     <section className="reels-section" id="reels">
 
       <div className="reels-heading">
-        <p>LO QUE HACEMOS</p>
-        <h2>Nuestros trabajos</h2>
+        <h2>Motions</h2>
       </div>
 
       <div className="reels-wrapper">
