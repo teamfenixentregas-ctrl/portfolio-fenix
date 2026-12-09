@@ -37,12 +37,12 @@ const reels = [
 function ReelCarousel() {
   const [expanded, setExpanded] = useState(null);
   const [currentIndex, setCurrentIndex] = useState(0);
+  const [offset, setOffset] = useState(0);
 
   const carouselRef = useRef(null);
   const modalVideoRef = useRef(null);
 
-  const visibleCount = 3;
-  const maxIndex = reels.length - visibleCount;
+  const maxIndex = reels.length - 3;
 
   const moveCarousel = (direction) => {
     const nextIndex = Math.max(
@@ -50,24 +50,25 @@ function ReelCarousel() {
       Math.min(maxIndex, currentIndex + direction)
     );
 
+    if (nextIndex === currentIndex) return;
+
+    const carousel = carouselRef.current;
+
+    if (!carousel) return;
+
+    const firstCard = carousel.firstElementChild;
+
+    if (!firstCard) return;
+
+    const cardWidth = firstCard.getBoundingClientRect().width;
+
+    const styles = window.getComputedStyle(carousel);
+    const gap = parseFloat(styles.columnGap) || 0;
+
+    const newOffset = nextIndex * (cardWidth + gap);
+
     setCurrentIndex(nextIndex);
-
-    if (carouselRef.current) {
-      const card = carouselRef.current.firstElementChild;
-
-      if (!card) return;
-
-      const gap = parseFloat(
-        getComputedStyle(carouselRef.current).columnGap
-      ) || 0;
-
-      const cardWidth = card.getBoundingClientRect().width;
-
-      carouselRef.current.scrollTo({
-        left: nextIndex * (cardWidth + gap),
-        behavior: 'smooth'
-      });
-    }
+    setOffset(newOffset);
   };
 
   const openExpanded = (reel) => {
@@ -106,6 +107,9 @@ function ReelCarousel() {
           <div
             className="reels-carousel"
             ref={carouselRef}
+            style={{
+              transform: `translateX(-${offset}px)`
+            }}
           >
 
             {reels.map(reel => (
@@ -117,7 +121,7 @@ function ReelCarousel() {
                 <button
                   className="reel-media"
                   onClick={() => openExpanded(reel)}
-                  aria-label="Abrir video"
+                  aria-label="Ver video"
                 >
 
                   <img
@@ -126,14 +130,6 @@ function ReelCarousel() {
                     alt="Miniatura del proyecto"
                     loading="lazy"
                   />
-
-                  <span className="reel-play">
-                    ▶
-                  </span>
-
-                  <span className="reel-expand">
-                    ⛶
-                  </span>
 
                 </button>
 
