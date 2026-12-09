@@ -1,3 +1,5 @@
+/* SECCION DE REELS */
+
 .reels-section {
   width: 100%;
   min-height: 100vh;
@@ -5,7 +7,12 @@
   color: white;
   padding: 100px 0;
   overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
 }
+
+/* TITULO */
 
 .reels-heading {
   text-align: center;
@@ -26,52 +33,50 @@
   margin: 0;
 }
 
-/* CONTENEDOR DEL CARRUSEL */
+/* CONTENEDOR */
 
 .reels-wrapper {
   position: relative;
   width: 100%;
   display: flex;
   align-items: center;
+  justify-content: center;
+}
+
+.reels-window {
+  width: min(1000px, calc(100% - 120px));
+  overflow: hidden;
+  margin: 0 auto;
 }
 
 .reels-carousel {
   display: flex;
   align-items: center;
-  gap: 25px;
-  width: 100%;
-  overflow-x: auto;
-  overflow-y: hidden;
-  padding: 20px 8%;
+  gap: 24px;
+  width: max-content;
   scroll-behavior: smooth;
-  scrollbar-width: none;
-}
-
-.reels-carousel::-webkit-scrollbar {
-  display: none;
 }
 
 /* TARJETAS */
 
 .reel-card {
-  flex-shrink: 0;
+  flex: 0 0 calc((min(1000px, 100vw - 120px) - 48px) / 3);
   position: relative;
-}
-
-.reel-card.horizontal {
-  width: 430px;
-}
-
-.reel-card.vertical {
-  width: 230px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .reel-media {
   position: relative;
+  display: block;
   width: 100%;
-  overflow: hidden;
+  padding: 0;
+  border: none;
   border-radius: 10px;
+  overflow: hidden;
   background: #151515;
+  cursor: pointer;
 }
 
 .reel-card.horizontal .reel-media {
@@ -82,47 +87,58 @@
   aspect-ratio: 9 / 16;
 }
 
-.reel-video {
+.reel-poster {
   display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
+  transition: transform 0.4s ease;
 }
 
-/* REPRODUCCION */
+.reel-media:hover .reel-poster {
+  transform: scale(1.04);
+}
+
+/* BOTONES DE LAS MINIATURAS */
 
 .reel-play {
   position: absolute;
-  inset: 0;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 55px;
+  height: 55px;
+  border: 1px solid rgba(255,255,255,0.8);
+  border-radius: 50%;
   display: flex;
-  justify-content: center;
   align-items: center;
-  border: none;
-  background: rgba(0,0,0,0.12);
+  justify-content: center;
   color: white;
-  font-size: 30px;
-  cursor: pointer;
-  transition: background 0.3s;
-}
-
-.reel-play:hover {
+  font-size: 19px;
+  padding-left: 4px;
   background: rgba(0,0,0,0.35);
+  backdrop-filter: blur(5px);
+  transition: background 0.3s, transform 0.3s;
 }
 
-/* AMPLIAR */
+.reel-media:hover .reel-play {
+  background: rgba(255,255,255,0.2);
+  transform: translate(-50%, -50%) scale(1.1);
+}
 
 .reel-expand {
   position: absolute;
   bottom: 12px;
   right: 12px;
-  width: 40px;
-  height: 40px;
-  border: 1px solid rgba(255,255,255,0.6);
+  width: 35px;
+  height: 35px;
   border-radius: 50%;
-  background: rgba(0,0,0,0.5);
+  background: rgba(0,0,0,0.6);
   color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   font-size: 22px;
-  cursor: pointer;
   opacity: 0;
   transition: opacity 0.3s;
 }
@@ -140,26 +156,31 @@
   height: 45px;
   border: 1px solid rgba(255,255,255,0.5);
   border-radius: 50%;
-  background: rgba(0,0,0,0.7);
+  background: rgba(0,0,0,0.8);
   color: white;
   font-size: 30px;
   cursor: pointer;
   display: flex;
-  justify-content: center;
   align-items: center;
-  transition: background 0.3s;
+  justify-content: center;
+  transition: background 0.3s, opacity 0.3s;
 }
 
-.reels-arrow:hover {
+.reels-arrow:hover:not(:disabled) {
   background: #333;
 }
 
+.reels-arrow:disabled {
+  opacity: 0.2;
+  cursor: default;
+}
+
 .reels-arrow.left {
-  left: 20px;
+  left: max(15px, calc((100% - 1100px) / 2));
 }
 
 .reels-arrow.right {
-  right: 20px;
+  right: max(15px, calc((100% - 1100px) / 2));
 }
 
 /* VENTANA AMPLIADA */
@@ -168,7 +189,7 @@
   position: fixed;
   inset: 0;
   z-index: 9999;
-  background: rgba(0,0,0,0.96);
+  background: rgba(0,0,0,0.97);
   display: flex;
   justify-content: center;
   align-items: center;
@@ -200,11 +221,13 @@
   color: white;
   font-size: 45px;
   cursor: pointer;
+  z-index: 10;
 }
 
-/* CELULARES */
+/* CELULARES Y TABLETS */
 
 @media (max-width: 650px) {
+
   .reels-section {
     min-height: auto;
     padding: 75px 0;
@@ -214,27 +237,43 @@
     margin-bottom: 35px;
   }
 
+  .reels-window {
+    width: calc(100% - 90px);
+  }
+
   .reels-carousel {
     gap: 15px;
-    padding: 15px 5%;
   }
 
-  .reel-card.horizontal {
-    width: 280px;
+  .reel-card {
+    flex-basis: calc((100vw - 105px) / 2);
   }
 
-  .reel-card.vertical {
-    width: 155px;
+  .reel-play {
+    width: 42px;
+    height: 42px;
+    font-size: 15px;
   }
 
   .reel-expand {
     opacity: 1;
-    width: 32px;
-    height: 32px;
+    width: 30px;
+    height: 30px;
+    font-size: 18px;
   }
 
   .reels-arrow {
-    display: none;
+    width: 35px;
+    height: 35px;
+    font-size: 24px;
+  }
+
+  .reels-arrow.left {
+    left: 8px;
+  }
+
+  .reels-arrow.right {
+    right: 8px;
   }
 
   .reel-modal {
