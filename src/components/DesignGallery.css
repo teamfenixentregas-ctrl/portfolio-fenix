@@ -1,0 +1,258 @@
+/* SEXTA SECCION - DISEÑOS */
+
+.design-gallery {
+  width: 100%;
+  min-height: 100vh;
+  background: #080808;
+  color: white;
+
+  padding: 110px 8%;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+/* TITULO */
+
+.design-gallery-heading {
+  text-align: center;
+  margin-bottom: 75px;
+}
+
+.design-gallery-heading p {
+  font-size: 12px;
+  letter-spacing: 5px;
+  color: #888;
+  margin-bottom: 18px;
+}
+
+.design-gallery-heading h2 {
+  font-size: clamp(32px, 4vw, 50px);
+  font-weight: 800;
+  margin: 0;
+}
+
+/* GRID */
+
+.design-grid {
+  width: 100%;
+  max-width: 1050px;
+
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+
+  gap: 65px 55px;
+
+  align-items: center;
+  justify-items: center;
+}
+
+/* QUINTO DISEÑO CENTRADO */
+
+.design-card-5 {
+  grid-column: 1 / -1;
+  width: calc((100% - 55px) / 2);
+}
+
+/* TARJETAS */
+
+.design-card {
+  width: 100%;
+  min-width: 0;
+}
+
+.design-card-button {
+  position: relative;
+  display: block;
+
+  width: 100%;
+  padding: 0;
+
+  border: none;
+  border-radius: 10px;
+
+  overflow: hidden;
+  background: #151515;
+
+  cursor: pointer;
+
+  aspect-ratio: 4 / 3;
+}
+
+/* IMAGENES */
+
+.design-image {
+  position: absolute;
+  inset: 0;
+
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: contain;
+
+  transition:
+    opacity 0.55s ease,
+    transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ESTADO NORMAL */
+
+.design-original {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* MOCKUP OCULTO */
+
+.design-mockup {
+  opacity: 0;
+  transform: scale(1.04);
+}
+
+/* CAMBIO AL PASAR EL MOUSE */
+
+.design-card-button:hover .design-original,
+.design-card-button:focus-visible .design-original {
+  opacity: 0;
+  transform: scale(0.96);
+}
+
+.design-card-button:hover .design-mockup,
+.design-card-button:focus-visible .design-mockup {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* VENTANA AMPLIADA */
+
+.design-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+
+  background: rgba(0, 0, 0, 0.97);
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  padding: 50px;
+
+  animation: designModalFade 0.3s ease;
+}
+
+.design-modal-image {
+  display: block;
+
+  max-width: 90vw;
+  max-height: 85vh;
+
+  width: auto;
+  height: auto;
+
+  object-fit: contain;
+  border-radius: 8px;
+
+  animation: designImageAppear 0.4s ease;
+}
+
+.design-modal-close {
+  position: absolute;
+  top: 20px;
+  right: 35px;
+
+  border: none;
+  background: none;
+
+  color: white;
+  font-size: 45px;
+
+  cursor: pointer;
+  z-index: 10;
+}
+
+/* ANIMACIONES DE LA VENTANA */
+
+@keyframes designModalFade {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes designImageAppear {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* TABLETS */
+
+@media (max-width: 800px) {
+
+  .design-gallery {
+    padding: 90px 6%;
+  }
+
+  .design-grid {
+    gap: 40px 25px;
+  }
+
+  .design-card-5 {
+    width: calc((100% - 25px) / 2);
+  }
+
+}
+
+/* CELULARES */
+
+@media (max-width: 550px) {
+
+  .design-gallery {
+    padding: 80px 5%;
+  }
+
+  .design-gallery-heading {
+    margin-bottom: 45px;
+  }
+
+  .design-grid {
+    gap: 30px 15px;
+  }
+
+  .design-card-5 {
+    width: calc((100% - 15px) / 2);
+  }
+
+  .design-card-button {
+    border-radius: 6px;
+  }
+
+  .design-modal {
+    padding: 15px;
+  }
+
+  .design-modal-image {
+    max-width: 94vw;
+    max-height: 80vh;
+  }
+
+  .design-modal-close {
+    top: 10px;
+    right: 15px;
+  }
+
+}
