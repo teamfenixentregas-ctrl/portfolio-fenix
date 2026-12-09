@@ -1,3 +1,38 @@
+/* SECCION DE REELS */
+
+.reels-section {
+  width: 100%;
+  min-height: 100vh;
+  background: #080808;
+  color: white;
+  padding: 100px 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+/* TITULO */
+
+.reels-heading {
+  text-align: center;
+  margin-bottom: 60px;
+  padding: 0 20px;
+}
+
+.reels-heading p {
+  font-size: 12px;
+  letter-spacing: 5px;
+  color: #888;
+  margin-bottom: 15px;
+}
+
+.reels-heading h2 {
+  font-size: clamp(35px, 5vw, 60px);
+  font-weight: 800;
+  margin: 0;
+}
+
 /* CONTENEDOR */
 
 .reels-wrapper {
@@ -107,6 +142,47 @@
   right: max(15px, calc((100% - 1100px) / 2));
 }
 
+/* VENTANA AMPLIADA */
+
+.reel-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: rgba(0,0,0,0.97);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 50px;
+}
+
+.reel-modal-video {
+  max-width: 90vw;
+  max-height: 85vh;
+  object-fit: contain;
+  border-radius: 8px;
+}
+
+.reel-modal-video.horizontal {
+  width: 1100px;
+}
+
+.reel-modal-video.vertical {
+  width: auto;
+  height: 85vh;
+}
+
+.reel-modal-close {
+  position: absolute;
+  top: 20px;
+  right: 35px;
+  border: none;
+  background: none;
+  color: white;
+  font-size: 45px;
+  cursor: pointer;
+  z-index: 10;
+}
+
 /* CELULARES */
 
 @media (max-width: 650px) {
@@ -120,7 +196,7 @@
   }
 
   .reel-card {
-    flex-basis: calc((100vw - 120px) / 2);
+    flex: 0 0 calc((100vw - 120px) / 2);
   }
 
   .reels-arrow {
