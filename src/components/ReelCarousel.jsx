@@ -22,7 +22,7 @@ const reels = [
   },
   {
     id: 4,
-    video: '/reel_pv2.mp4',
+    video: '/reel_v2.mp4',
     poster: '/reel_pv2.jpg',
     orientation: 'vertical'
   },
@@ -35,52 +35,42 @@ const reels = [
 ];
 
 function ReelCarousel() {
-  const [playing, setPlaying] = useState(null);
   const [expanded, setExpanded] = useState(null);
+  const [currentIndex, setCurrentIndex] = useState(0);
 
   const carouselRef = useRef(null);
-  const videoRefs = useRef({});
   const modalVideoRef = useRef(null);
 
+  const visibleCount = 3;
+  const maxIndex = reels.length - visibleCount;
+
   const moveCarousel = (direction) => {
-    if (!carouselRef.current) return;
+    const nextIndex = Math.max(
+      0,
+      Math.min(maxIndex, currentIndex + direction)
+    );
 
-    carouselRef.current.scrollBy({
-      left: direction * 400,
-      behavior: 'smooth'
-    });
-  };
+    setCurrentIndex(nextIndex);
 
-  const playVideo = (reel) => {
-    const video = videoRefs.current[reel.id];
+    if (carouselRef.current) {
+      const card = carouselRef.current.firstElementChild;
 
-    if (!video) return;
+      if (!card) return;
 
-    if (playing === reel.id) {
-      video.pause();
-      return;
+      const gap = parseFloat(
+        getComputedStyle(carouselRef.current).columnGap
+      ) || 0;
+
+      const cardWidth = card.getBoundingClientRect().width;
+
+      carouselRef.current.scrollTo({
+        left: nextIndex * (cardWidth + gap),
+        behavior: 'smooth'
+      });
     }
-
-    Object.values(videoRefs.current).forEach(v => {
-      if (v) {
-        v.pause();
-        v.currentTime = 0;
-      }
-    });
-
-    setPlaying(reel.id);
-
-    video.play().catch(() => {
-      setPlaying(null);
-    });
   };
 
   const openExpanded = (reel) => {
-    Object.values(videoRefs.current).forEach(video => {
-      if (video) video.pause();
-    });
-
-    setPlaying(null);
     setExpanded(reel);
   };
 
@@ -105,67 +95,59 @@ function ReelCarousel() {
         <button
           className="reels-arrow left"
           onClick={() => moveCarousel(-1)}
+          disabled={currentIndex === 0}
           aria-label="Videos anteriores"
         >
           ‹
         </button>
 
-        <div className="reels-carousel" ref={carouselRef}>
+        <div className="reels-window">
 
-          {reels.map(reel => (
-            <article
-              className={`reel-card ${reel.orientation}`}
-              key={reel.id}
-            >
+          <div
+            className="reels-carousel"
+            ref={carouselRef}
+          >
 
-              <div className="reel-media">
-
-                <video
-                  ref={element => {
-                    videoRefs.current[reel.id] = element;
-                  }}
-                  className="reel-video"
-                  src={reel.video}
-                  poster={reel.poster}
-                  preload="none"
-                  playsInline
-                  loop
-                  onPlay={() => setPlaying(reel.id)}
-                  onPause={() => {
-                    setPlaying(current =>
-                      current === reel.id ? null : current
-                    );
-                  }}
-                />
-
-                {playing !== reel.id && (
-                  <button
-                    className="reel-play"
-                    onClick={() => playVideo(reel)}
-                    aria-label="Reproducir video"
-                  >
-                    ▶
-                  </button>
-                )}
+            {reels.map(reel => (
+              <article
+                className={`reel-card ${reel.orientation}`}
+                key={reel.id}
+              >
 
                 <button
-                  className="reel-expand"
+                  className="reel-media"
                   onClick={() => openExpanded(reel)}
-                  aria-label="Ampliar video"
+                  aria-label="Abrir video"
                 >
-                  ⛶
+
+                  <img
+                    className="reel-poster"
+                    src={reel.poster}
+                    alt="Miniatura del proyecto"
+                    loading="lazy"
+                  />
+
+                  <span className="reel-play">
+                    ▶
+                  </span>
+
+                  <span className="reel-expand">
+                    ⛶
+                  </span>
+
                 </button>
 
-              </div>
+              </article>
+            ))}
 
-            </article>
-          ))}
+          </div>
 
         </div>
 
         <button
           className="reels-arrow right"
           onClick={() => moveCarousel(1)}
+          disabled={currentIndex === maxIndex}
           aria-label="Videos siguientes"
         >
           ›
@@ -178,15 +160,17 @@ function ReelCarousel() {
           className="reel-modal"
           onClick={closeExpanded}
         >
+
           <button
             className="reel-modal-close"
             onClick={closeExpanded}
-            aria-label="Cerrar"
+            aria-label="Cerrar video"
           >
             ×
           </button>
 
           <video
+            key={expanded.id}
             ref={modalVideoRef}
             className={`reel-modal-video ${expanded.orientation}`}
             src={expanded.video}
