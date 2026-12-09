@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from 'react';
-import BlurText from './components/BlurText';
 import { motion, useScroll, useTransform } from 'motion/react';
+import BlurText from './components/BlurText';
 import './App.css';
 
 const integrantes = [
@@ -33,6 +33,19 @@ const integrantes = [
 function App() {
   const [showSecond, setShowSecond] = useState(false);
 
+  const videoSectionRef = useRef(null);
+
+  const { scrollYProgress } = useScroll({
+    target: videoSectionRef,
+    offset: ['start end', 'center center']
+  });
+
+  const videoScale = useTransform(
+    scrollYProgress,
+    [0, 1],
+    [0.65, 1]
+  );
+
   useEffect(() => {
     const timer = setTimeout(() => setShowSecond(true), 1800);
     return () => clearTimeout(timer);
@@ -40,6 +53,8 @@ function App() {
 
   return (
     <main>
+      {/* PRIMERA SECCION - PRESENTACION */}
+
       <section className="portfolio">
         <div className="title-top">
           <BlurText
@@ -67,6 +82,8 @@ function App() {
           )}
         </div>
       </section>
+
+      {/* SEGUNDA SECCION - INTEGRANTES */}
 
       <section className="team">
         <h2>Nuestro equipo</h2>
@@ -96,37 +113,24 @@ function App() {
       {/* TERCERA SECCION - DEMOREEL */}
 
       <section className="demoreel" ref={videoSectionRef}>
-  <motion.div
-    className="demoreel-container"
-    style={{ scale: videoScale }}
-  >
-    <video
-      className="demoreel-video"
-      controls
-      preload="metadata"
-      playsInline
-    >
-      <source src="/demoreel.mp4" type="video/mp4" />
-      Tu navegador no admite la reproducción de videos.
-    </video>
-  </motion.div>
-</section>
+        <motion.div
+          className="demoreel-container"
+          style={{ scale: videoScale }}
+        >
+          <video
+            className="demoreel-video"
+            controls
+            preload="metadata"
+            playsInline
+          >
+            <source src="/demoreel.mp4" type="video/mp4" />
+            Tu navegador no admite la reproducción de videos.
+          </video>
+        </motion.div>
+      </section>
 
     </main>
   );
-
-const videoSectionRef = useRef(null);
-
-const { scrollYProgress } = useScroll({
-  target: videoSectionRef,
-  offset: ['start end', 'center center']
-});
-
-const videoScale = useTransform(
-  scrollYProgress,
-  [0, 1],
-  [0.65, 1]
-);
 }
 
 export default App;
