@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef } from 'react';
 import { motion, useScroll, useTransform } from 'motion/react';
 import BlurText from './components/BlurText';
+import ReelCarousel from './components/ReelCarousel';
 import './App.css';
 
 const integrantes = [
@@ -128,7 +129,10 @@ function App() {
           </video>
         </motion.div>
       </section>
+      
+      {/* CUARTA SECCION - CARRUSEL DE REELS */}
 
+<ReelCarousel />
     </main>
   );
 }
