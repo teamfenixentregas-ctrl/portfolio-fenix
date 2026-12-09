@@ -1,24 +1,35 @@
-/* SECCION DE PROYECTOS WEB */
+/* QUINTA SECCION - PROYECTOS WEB */
 
 .web-projects {
+  position: relative;
+
   width: 100%;
-  min-height: 80vh;
-  background: #080808;
+  min-height: 100vh;
+
+  background: linear-gradient(
+    to bottom,
+    #0d0d0d 0%,
+    #080808 18%,
+    #080808 100%
+  );
+
   color: white;
 
-  padding: 100px 8%;
+  padding: 120px 8%;
 
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
+
+  overflow: hidden;
 }
 
 /* TITULO */
 
 .web-projects-heading {
   text-align: center;
-  margin-bottom: 85px;
+  margin-bottom: 100px;
 }
 
 .web-projects-heading p {
@@ -49,29 +60,27 @@
   gap: 60px;
 }
 
-/* PROYECTOS */
+/* LOGOS */
 
 .web-project {
   width: 100%;
+
   display: flex;
-  flex-direction: column;
   align-items: center;
   justify-content: center;
 
   text-decoration: none;
-  color: white;
-
   cursor: pointer;
 
-  transition: transform 0.4s ease;
+  transition: transform 0.45s ease;
 }
 
-/* LOGOS */
-
 .web-project img {
+  display: block;
+
   width: 100%;
-  max-width: 230px;
-  height: 180px;
+  max-width: 250px;
+  height: 190px;
 
   object-fit: contain;
 
@@ -80,7 +89,7 @@
     filter 0.45s ease;
 }
 
-/* EFECTO HOVER */
+/* ANIMACION */
 
 .web-project:hover {
   transform: translateY(-8px);
@@ -90,38 +99,12 @@
   transform: scale(1.08);
 }
 
-/* NOMBRES */
-
-.web-project-name {
-  margin-top: 22px;
-
-  font-size: 16px;
-  font-weight: 600;
-
-  color: #999;
-
-  transition: color 0.3s ease;
-}
-
-.web-project:hover .web-project-name {
-  color: white;
-}
-
-.external-arrow {
-  display: inline-block;
-  transition: transform 0.3s ease;
-}
-
-.web-project:hover .external-arrow {
-  transform: translate(4px, -4px);
-}
-
 /* TABLETS */
 
 @media (max-width: 800px) {
 
   .web-projects {
-    padding: 80px 6%;
+    padding: 100px 6%;
   }
 
   .web-projects-grid {
@@ -140,26 +123,22 @@
 @media (max-width: 550px) {
 
   .web-projects {
-    min-height: auto;
-    padding: 75px 8%;
+    min-height: 100vh;
+    padding: 90px 8%;
   }
 
   .web-projects-heading {
-    margin-bottom: 50px;
+    margin-bottom: 65px;
   }
 
   .web-projects-grid {
     grid-template-columns: 1fr;
-    gap: 55px;
+    gap: 45px;
   }
 
   .web-project img {
     max-width: 220px;
     height: 150px;
-  }
-
-  .web-project-name {
-    margin-top: 15px;
   }
 
 }
