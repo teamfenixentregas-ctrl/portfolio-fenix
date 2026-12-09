@@ -2,6 +2,7 @@ import { useState, useEffect, useRef } from 'react';
 import { motion, useScroll, useTransform } from 'motion/react';
 import BlurText from './components/BlurText';
 import ReelCarousel from './components/ReelCarousel';
+import WebProjects from './components/WebProjects';
 import './App.css';
 
 const integrantes = [
@@ -133,6 +134,11 @@ function App() {
       {/* CUARTA SECCION - CARRUSEL DE REELS */}
 
 <ReelCarousel />
+
+      {/* QUINTA SECCION - PROYECTOS WEB */}
+
+<WebProjects />
+      
     </main>
   );
 }
