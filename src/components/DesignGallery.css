@@ -54,6 +54,7 @@
 .design-card-5 {
   grid-column: 1 / -1;
   width: calc((100% - 55px) / 2);
+  justify-self: center;
 }
 
 /* TARJETAS */
