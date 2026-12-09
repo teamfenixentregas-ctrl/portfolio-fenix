@@ -91,6 +91,23 @@ function App() {
           ))}
         </div>
       </section>
+
+      {/* TERCERA SECCION - DEMOREEL */}
+
+      <section className="demoreel">
+        <div className="demoreel-container">
+          <video
+            className="demoreel-video"
+            controls
+            preload="metadata"
+            playsInline
+          >
+            <source src="/demoreel.mp4" type="video/mp4" />
+            Tu navegador no admite la reproducción de videos.
+          </video>
+        </div>
+      </section>
+
     </main>
   );
 }
