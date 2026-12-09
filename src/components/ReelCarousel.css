@@ -1,38 +1,3 @@
-/* SECCION DE REELS */
-
-.reels-section {
-  width: 100%;
-  min-height: 100vh;
-  background: #080808;
-  color: white;
-  padding: 100px 0;
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-}
-
-/* TITULO */
-
-.reels-heading {
-  text-align: center;
-  margin-bottom: 60px;
-  padding: 0 20px;
-}
-
-.reels-heading p {
-  font-size: 12px;
-  letter-spacing: 5px;
-  color: #888;
-  margin-bottom: 15px;
-}
-
-.reels-heading h2 {
-  font-size: clamp(35px, 5vw, 60px);
-  font-weight: 800;
-  margin: 0;
-}
-
 /* CONTENEDOR */
 
 .reels-wrapper {
@@ -49,12 +14,16 @@
   margin: 0 auto;
 }
 
+/* CARRUSEL ANIMADO */
+
 .reels-carousel {
   display: flex;
   align-items: center;
   gap: 24px;
   width: max-content;
-  scroll-behavior: smooth;
+
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
 }
 
 /* TARJETAS */
@@ -62,9 +31,6 @@
 .reel-card {
   flex: 0 0 calc((min(1000px, 100vw - 120px) - 48px) / 3);
   position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
 }
 
 .reel-media {
@@ -99,70 +65,28 @@
   transform: scale(1.04);
 }
 
-/* BOTONES DE LAS MINIATURAS */
-
-.reel-play {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  width: 55px;
-  height: 55px;
-  border: 1px solid rgba(255,255,255,0.8);
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: white;
-  font-size: 19px;
-  padding-left: 4px;
-  background: rgba(0,0,0,0.35);
-  backdrop-filter: blur(5px);
-  transition: background 0.3s, transform 0.3s;
-}
-
-.reel-media:hover .reel-play {
-  background: rgba(255,255,255,0.2);
-  transform: translate(-50%, -50%) scale(1.1);
-}
-
-.reel-expand {
-  position: absolute;
-  bottom: 12px;
-  right: 12px;
-  width: 35px;
-  height: 35px;
-  border-radius: 50%;
-  background: rgba(0,0,0,0.6);
-  color: white;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 22px;
-  opacity: 0;
-  transition: opacity 0.3s;
-}
-
-.reel-media:hover .reel-expand {
-  opacity: 1;
-}
-
 /* FLECHAS */
 
 .reels-arrow {
   position: absolute;
   z-index: 5;
+
   width: 45px;
   height: 45px;
+
   border: 1px solid rgba(255,255,255,0.5);
   border-radius: 50%;
+
   background: rgba(0,0,0,0.8);
   color: white;
+
   font-size: 30px;
   cursor: pointer;
+
   display: flex;
   align-items: center;
   justify-content: center;
+
   transition: background 0.3s, opacity 0.3s;
 }
 
@@ -183,59 +107,9 @@
   right: max(15px, calc((100% - 1100px) / 2));
 }
 
-/* VENTANA AMPLIADA */
-
-.reel-modal {
-  position: fixed;
-  inset: 0;
-  z-index: 9999;
-  background: rgba(0,0,0,0.97);
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  padding: 50px;
-}
-
-.reel-modal-video {
-  max-width: 90vw;
-  max-height: 85vh;
-  object-fit: contain;
-  border-radius: 8px;
-}
-
-.reel-modal-video.horizontal {
-  width: 1100px;
-}
-
-.reel-modal-video.vertical {
-  width: auto;
-  height: 85vh;
-}
-
-.reel-modal-close {
-  position: absolute;
-  top: 20px;
-  right: 35px;
-  border: none;
-  background: none;
-  color: white;
-  font-size: 45px;
-  cursor: pointer;
-  z-index: 10;
-}
-
-/* CELULARES Y TABLETS */
+/* CELULARES */
 
 @media (max-width: 650px) {
-
-  .reels-section {
-    min-height: auto;
-    padding: 75px 0;
-  }
-
-  .reels-heading {
-    margin-bottom: 35px;
-  }
 
   .reels-window {
     width: calc(100% - 90px);
@@ -246,20 +120,7 @@
   }
 
   .reel-card {
-    flex-basis: calc((100vw - 105px) / 2);
-  }
-
-  .reel-play {
-    width: 42px;
-    height: 42px;
-    font-size: 15px;
-  }
-
-  .reel-expand {
-    opacity: 1;
-    width: 30px;
-    height: 30px;
-    font-size: 18px;
+    flex-basis: calc((100vw - 120px) / 2);
   }
 
   .reels-arrow {
@@ -274,21 +135,5 @@
 
   .reels-arrow.right {
     right: 8px;
-  }
-
-  .reel-modal {
-    padding: 15px;
-  }
-
-  .reel-modal-video.horizontal,
-  .reel-modal-video.vertical {
-    width: 100%;
-    height: auto;
-    max-height: 80vh;
-  }
-
-  .reel-modal-close {
-    top: 10px;
-    right: 15px;
   }
 }
