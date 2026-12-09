@@ -52,10 +52,8 @@
 /* QUINTO DISEÑO CENTRADO */
 
 .design-card-5 {
-  grid-column: 1 / -1;
+  grid-column: 1;
   width: 100%;
-  max-width: 100%;
-  justify-self: center;
 }
 
 /* TARJETAS */
@@ -213,10 +211,6 @@
     gap: 40px 25px;
   }
 
-  .design-card-5 {
-  width: calc((100% - 25px) / 2);
-}
-
 }
 
 /* CELULARES */
@@ -234,10 +228,6 @@
   .design-grid {
     gap: 30px 15px;
   }
-
-  .design-card-5 {
-  width: calc((100% - 15px) / 2);
-}
 
   .design-card-button {
     border-radius: 6px;
