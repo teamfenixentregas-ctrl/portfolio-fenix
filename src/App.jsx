@@ -3,6 +3,7 @@ import { motion, useScroll, useTransform } from 'motion/react';
 import BlurText from './components/BlurText';
 import ReelCarousel from './components/ReelCarousel';
 import WebProjects from './components/WebProjects';
+import DesignGallery from './components/DesignGallery';
 import './App.css';
 
 const integrantes = [
@@ -138,6 +139,10 @@ function App() {
       {/* QUINTA SECCION - PROYECTOS WEB */}
 
 <WebProjects />
+
+      {/* SEXTA SECCION - DISEÑOS Y MOCKUPS */}
+
+<DesignGallery />
       
     </main>
   );
