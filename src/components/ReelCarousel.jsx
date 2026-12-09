@@ -10,7 +10,7 @@ const reels = [
   },
   {
     id: 2,
-    video: '/reel_pv1.mp4',
+    video: '/reel_v1.mp4',
     poster: '/reel_pv1.jpg',
     orientation: 'vertical'
   },
