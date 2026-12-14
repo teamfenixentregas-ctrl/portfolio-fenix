@@ -10,35 +10,28 @@ import './CampaignSection.css';
 export default function CampaignSection() {
   const sectionRef = useRef(null);
 
-  // Detectamos el avance del scroll dentro de la sección
   const { scrollYProgress } = useScroll({
     target: sectionRef,
     offset: ['start start', 'end end']
   });
 
-  // Expansión de la imagen
-  const imageWidth = useTransform(
+  // La imagen comienza pequeña y se expande
+  const imageScale = useTransform(
     scrollYProgress,
     [0, 0.8],
-    ['240px', '100vw']
-  );
-
-  const imageHeight = useTransform(
-    scrollYProgress,
-    [0, 0.8],
-    ['135px', '100vh']
+    [0.25, 1]
   );
 
   const imageRadius = useTransform(
     scrollYProgress,
     [0, 0.8],
-    ['12px', '0px']
+    [12, 0]
   );
 
-  // Transición entre títulos
+  // Títulos
   const firstTitleOpacity = useTransform(
     scrollYProgress,
-    [0.65, 0.85],
+    [0.55, 0.75],
     [1, 0]
   );
 
@@ -65,8 +58,7 @@ export default function CampaignSection() {
         <motion.div
           className="campaign-image-container"
           style={{
-            width: imageWidth,
-            height: imageHeight,
+            scale: imageScale,
             borderRadius: imageRadius
           }}
         >
