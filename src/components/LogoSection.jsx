@@ -35,7 +35,7 @@ function LogoSection() {
         playsInline
         preload="auto"
       >
-        <source src="/logo.mov" type="video/quicktime" />
+        <source src="/logo.gif" type="video/quicktime" />
       </video>
     </section>
   );
