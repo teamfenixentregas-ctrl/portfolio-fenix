@@ -77,31 +77,7 @@ function App() {
     speed={0.35}
   />
         <LogoSection />
-        <div className="title-top">
-          <BlurText
-            text="De la nada"
-            delay={120}
-            animateBy="words"
-            direction="top"
-            stepDuration={0.5}
-            blur={10}
-            trigger="load"
-          />
-        </div>
 
-        <div className="title-bottom">
-          {showSecond && (
-            <BlurText
-              text="Podés hacer todo"
-              delay={120}
-              animateBy="words"
-              direction="top"
-              stepDuration={0.5}
-              blur={10}
-              trigger="load"
-            />
-          )}
-        </div>
       </section>
 
       {/* SEGUNDA SECCION - INTEGRANTES */}
