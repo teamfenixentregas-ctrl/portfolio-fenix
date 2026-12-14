@@ -79,17 +79,16 @@ function OptionWheel() {
         </span>
 
         <h2>
-          Cambiá una vida.
+          Dales un trabajo.
           <br />
-          <span>Encontrá un amigo.</span>
+          <span>Cambiales la vida.</span>
         </h2>
 
         <p>
           Adoptar es mucho más que darle un hogar a un animal.
           Es ofrecer amor, cuidado y una segunda oportunidad
-          a quien más lo necesita. Cada adopción transforma
-          dos vidas: la de quien encuentra una familia y la
-          de quien descubre el amor incondicional.
+          a quien más lo necesita, a cambio, ellos te daran
+          compañia, alegría y lo que mas saben hacer.
         </p>
 
       </div>
