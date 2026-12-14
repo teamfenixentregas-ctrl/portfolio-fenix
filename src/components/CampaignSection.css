@@ -19,12 +19,15 @@
   background: #080808;
 }
 
-/* IMAGEN */
+/* CONTENEDOR DE IMAGEN */
 
 .campaign-image-container {
   position: relative;
+  width: 80vw;
+  height: 70vh;
   flex-shrink: 0;
   overflow: hidden;
+  transform-origin: center center;
   z-index: 1;
   background: #111111;
 }
@@ -60,11 +63,16 @@
   bottom: 12%;
 }
 
-/* ADAPTACION PARA CELULARES */
+/* CELULARES */
 
 @media (max-width: 650px) {
   .campaign-section {
     height: 200vh;
+  }
+
+  .campaign-image-container {
+    width: 85vw;
+    height: 55vh;
   }
 
   .campaign-title {
