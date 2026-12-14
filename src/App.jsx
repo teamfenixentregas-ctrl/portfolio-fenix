@@ -11,6 +11,7 @@ import OptionWheel from './components/OptionWheel';
 import ParagraphSection from './components/ParagraphSection';
 import InfiniteSpiral from './components/InfiniteSpiral';
 import PublicationCarousel from './components/PublicationCarousel';
+import CenterParagraph from './components/CenterParagraph';
 import './App.css';
 
 const integrantes = [
@@ -195,9 +196,13 @@ function App() {
 
   {/*<InfiniteSpiral />*/}
 
-      {/* CUATRIGECIMA SECCION - PUBLICACIONES REFUGIO */}
+      {/* TRIGECIMA SECCION - PUBLICACIONES REFUGIO */}
 
   <PublicationCarousel />
+
+      {/* CUATRIGECIMA SECCION - CIERRE CAMPAÑA */}
+
+      <CenterParagraph />
       
     </main>
   );
