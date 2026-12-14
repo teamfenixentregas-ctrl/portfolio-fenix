@@ -10,6 +10,7 @@ import CampaignSection from './components/CampaignSection';
 import OptionWheel from './components/OptionWheel';
 import ParagraphSection from './components/ParagraphSection';
 import InfiniteSpiral from './components/InfiniteSpiral';
+import PublicationCarousel from './components/PublicationCarousel';
 import './App.css';
 
 const integrantes = [
@@ -192,7 +193,11 @@ function App() {
 
       {/* TRIGECIMA SECCION - ESPIRAL DE STICKERS */}
 
-  <InfiniteSpiral />
+  //<InfiniteSpiral />
+
+      {/* CUATRIGECIMA SECCION - PUBLICACIONES REFUGIO */}
+
+  <PublicationCarousel />
       
     </main>
   );
