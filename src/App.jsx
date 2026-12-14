@@ -8,6 +8,7 @@ import AccordionGallery from './components/AccordionGallery';
 import ModelGallery from './components/ModelGallery';
 import CampaignSection from './components/CampaignSection';
 import OptionWheel from './components/OptionWheel';
+import ParagraphSection from './components/ParagraphSection';
 import './App.css';
 
 const integrantes = [
@@ -180,7 +181,11 @@ function App() {
   </div>
 </section>
 
-      {/* UNDECIMA SECCION - RUEDA DE ADOPCIONES */}
+      {/* UNDECIMA SECCION - PARRAFO */}
+
+  <ParagraphSection />
+
+      {/* DUODECIMA SECCION - RUEDA DE ADOPCIONES */}
 
 <OptionWheel />
       
