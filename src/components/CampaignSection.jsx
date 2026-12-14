@@ -1,4 +1,5 @@
 
+
 import { useCallback, useEffect, useRef } from 'react';
 import './CampaignSection.css';
 
@@ -18,7 +19,6 @@ function CampaignSection() {
   const titleRef = useRef(null);
   const overlayRef = useRef(null);
   const scrimRef = useRef(null);
-  const hintRef = useRef(null);
 
   const applyProgress = useCallback((p) => {
     const frame = frameRef.current;
@@ -58,14 +58,6 @@ function CampaignSection() {
       titleRef.current.style.opacity = `${1 - out}`;
       titleRef.current.style.transform =
         `translate3d(0, ${-28 * out}px, 0) scale(${1 + 0.06 * out})`;
-    }
-
-    if (hintRef.current) {
-      const gone = smoothstep(0, 0.12, p);
-
-      hintRef.current.style.opacity = `${1 - gone}`;
-      hintRef.current.style.transform =
-        `translate3d(0, ${8 * gone}px, 0)`;
     }
 
     if (overlayRef.current) {
@@ -218,13 +210,6 @@ function CampaignSection() {
           >
             CAMPAÑA
           </h2>
-
-          <p
-            className="scroll-expand__hint"
-            ref={hintRef}
-          >
-            DESLIZÁ PARA DESCUBRIR
-          </p>
 
         </div>
       </div>
