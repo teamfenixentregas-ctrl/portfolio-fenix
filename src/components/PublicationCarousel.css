@@ -64,8 +64,10 @@
   min-width: 0;
 
   display: flex;
-  justify-content: flex-end;
+  justify-content: center;
   align-items: center;
+
+  padding-right: 35px;
 
   overflow: visible;
 }
