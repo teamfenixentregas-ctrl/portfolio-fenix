@@ -7,6 +7,7 @@ import DesignGallery from './components/DesignGallery';
 import AccordionGallery from './components/AccordionGallery';
 import ModelGallery from './components/ModelGallery';
 import CampaignSection from './components/CampaignSection';
+import OptionWheel from './components/OptionWheel';
 import './App.css';
 
 const integrantes = [
@@ -178,6 +179,10 @@ function App() {
     </video>
   </div>
 </section>
+
+      {/* UNDECIMA SECCION - RUEDA DE ADOPCIONES */}
+
+<OptionWheel />
       
     </main>
   );
