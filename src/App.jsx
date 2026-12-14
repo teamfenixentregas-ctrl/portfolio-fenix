@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef } from 'react';
 import { motion, useScroll, useTransform } from 'motion/react';
 import BlurText from './components/BlurText';
+import Particles from './components/Particles';
 import ReelCarousel from './components/ReelCarousel';
 import WebProjects from './components/WebProjects';
 import DesignGallery from './components/DesignGallery';
@@ -17,7 +18,7 @@ import './App.css';
 
 const integrantes = [
   {
-    nombre: 'Evelyn Gomes Romero',
+    nombre: 'Evelyn Gomez Romero',
     descripcion: 'colocar un texto representativo',
     foto: '/foto_1.jpg',
     invertido: false
@@ -68,6 +69,12 @@ function App() {
       {/* PRIMERA SECCION - PRESENTACION */}
 
       <section className="portfolio">
+
+  <Particles
+    particleCount={180}
+    connectionDistance={115}
+    speed={0.35}
+  />
         <div className="title-top">
           <BlurText
             text="De la nada"
