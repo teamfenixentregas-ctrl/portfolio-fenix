@@ -47,42 +47,35 @@
   font-weight: 700;
   letter-spacing: 1px;
 
-  color: #777777;
-  opacity: 0.25;
+  color: #ffffff;
+  opacity: var(--opacity);
 
   transform:
     translateY(calc(-50% + var(--offset) * 76px))
-    scale(0.85);
+    scale(0.88);
 
   transition:
-    transform 1s cubic-bezier(0.22, 1, 0.36, 1),
-    opacity 1s ease,
-    color 1s ease,
-    font-size 1s ease;
+    transform 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.9s ease,
+    font-size 0.9s ease,
+    color 0.9s ease;
 
   white-space: nowrap;
   pointer-events: none;
+  will-change: transform, opacity;
 }
 
 /* NOMBRE CENTRAL */
 
 .wheel-item.active {
-  color: #ffffff;
   opacity: 1;
+  color: #ffffff;
   font-size: 44px;
   font-weight: 800;
 
   transform:
     translateY(-50%)
     scale(1.08);
-}
-
-/* NOMBRES CERCANOS */
-
-.wheel-item:nth-child(3),
-.wheel-item:nth-child(5) {
-  opacity: 0.65;
-  color: #aaaaaa;
 }
 
 /* DESVANECIMIENTO */
@@ -100,15 +93,23 @@
 
 .adoption-wheel-container::before {
   top: 0;
-  background: linear-gradient(to bottom, #080808, transparent);
+  background: linear-gradient(
+    to bottom,
+    #080808,
+    transparent
+  );
 }
 
 .adoption-wheel-container::after {
   bottom: 0;
-  background: linear-gradient(to top, #080808, transparent);
+  background: linear-gradient(
+    to top,
+    #080808,
+    transparent
+  );
 }
 
-/* TEXTO */
+/* INFORMACION */
 
 .adoption-info {
   max-width: 480px;
@@ -146,6 +147,7 @@
 /* CELULARES */
 
 @media (max-width: 750px) {
+
   .adoption-section {
     min-height: auto;
     grid-template-columns: 1fr;
@@ -162,17 +164,19 @@
   }
 
   .wheel-item {
-    font-size: 25px;
     height: 58px;
+    font-size: 25px;
 
     transform:
       translateY(calc(-50% + var(--offset) * 58px))
-      scale(0.85);
+      scale(0.88);
   }
 
   .wheel-item.active {
     font-size: 36px;
-    transform: translateY(-50%) scale(1.08);
+    transform:
+      translateY(-50%)
+      scale(1.08);
   }
 
   .adoption-info {
@@ -192,6 +196,7 @@
 }
 
 @media (max-width: 380px) {
+
   .adoption-wheel-container {
     height: 340px;
   }
