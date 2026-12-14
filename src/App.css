@@ -39,6 +39,7 @@ body {
   width: 84%;
   display: flex;
   justify-content: flex-start;
+  z-index: 2;
 }
 
 .title-bottom {
@@ -48,6 +49,7 @@ body {
   width: 84%;
   display: flex;
   justify-content: flex-end;
+  z-index: 2;
 }
 
 .title-top p,
