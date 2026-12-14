@@ -193,7 +193,7 @@ function App() {
 
       {/* TRIGECIMA SECCION - ESPIRAL DE STICKERS */}
 
-  /*<InfiniteSpiral />*/
+  {/*<InfiniteSpiral />*/}
 
       {/* CUATRIGECIMA SECCION - PUBLICACIONES REFUGIO */}
 
