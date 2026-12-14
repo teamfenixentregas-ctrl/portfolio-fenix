@@ -53,7 +53,7 @@
   margin: 0;
 }
 
-/* CONTENEDOR DE ANIMACION */
+/* CONTENEDOR 3D */
 
 .spiral-visual {
   width: 100%;
@@ -78,7 +78,7 @@
   perspective-origin: center center;
 }
 
-/* ROTACION 3D */
+/* ROTACION DE LA HELICE */
 
 .spiral-rotation {
   position: relative;
@@ -91,7 +91,7 @@
   animation: infiniteSpiralRotation 18s linear infinite;
 }
 
-/* STICKERS */
+/* POSICION DE CADA STICKER */
 
 .spiral-image {
   position: absolute;
@@ -112,8 +112,11 @@
     translateZ(210px)
     translateY(var(--vertical));
 
+  transform-style: preserve-3d;
   backface-visibility: hidden;
 }
+
+/* IMAGENES */
 
 .spiral-image img {
   width: 100%;
@@ -129,16 +132,30 @@
   );
 }
 
-/* ANIMACION INFINITA */
+/* MOVIMIENTO INFINITO */
 
 @keyframes infiniteSpiralRotation {
-  from {
-    transform: rotateY(0deg);
+
+  0% {
+    transform: rotateY(0deg) rotateX(0deg);
   }
 
-  to {
-    transform: rotateY(360deg);
+  25% {
+    transform: rotateY(90deg) rotateX(90deg);
   }
+
+  50% {
+    transform: rotateY(180deg) rotateX(180deg);
+  }
+
+  75% {
+    transform: rotateY(270deg) rotateX(270deg);
+  }
+
+  100% {
+    transform: rotateY(360deg) rotateX(360deg);
+  }
+
 }
 
 /* TABLETS */
@@ -157,6 +174,7 @@
   .spiral-visual {
     height: 550px;
   }
+
 }
 
 /* CELULARES */
@@ -201,9 +219,6 @@
     perspective: 850px;
   }
 
-  .spiral-rotation {
-    transform: scale(0.85);
-  }
 }
 
 /* PANTALLAS PEQUEÑAS */
@@ -214,13 +229,10 @@
     height: 360px;
   }
 
-  .spiral-rotation {
-    transform: scale(0.7);
-  }
-
   .spiral-info h2 {
     font-size: 36px;
   }
+
 }
 
 /* ACCESIBILIDAD */
@@ -230,4 +242,5 @@
   .spiral-rotation {
     animation: none;
   }
+
 }
