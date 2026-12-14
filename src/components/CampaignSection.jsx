@@ -26,25 +26,37 @@ export default function CampaignSection() {
         Math.min(1, -rect.top / distance)
       );
 
-      // Expansión de la imagen
-      const expand = Math.min(progress / 0.8, 1);
+      // Expansión progresiva
+      const expand = Math.min(progress / 0.85, 1);
       const smooth = expand * expand * (3 - 2 * expand);
 
+      // El contenedor revela la imagen progresivamente
       const width = 240 + (window.innerWidth - 240) * smooth;
       const height = 135 + (window.innerHeight - 135) * smooth;
 
       image.style.width = `${width}px`;
       image.style.height = `${height}px`;
-      image.style.borderRadius = `${16 * (1 - smooth)}px`;
+      image.style.borderRadius = `${14 * (1 - smooth)}px`;
 
-      // Cambio de títulos
+      // Ligero aumento inicial que termina en escala normal
+      const scale = 1.12 - (0.12 * smooth);
+
+      const img = image.querySelector('.campaign-image');
+      if (img) {
+        img.style.transform = `scale(${scale})`;
+      }
+
+      // Transición de títulos
       const titleProgress = Math.max(
         0,
-        Math.min(1, (progress - 0.35) / 0.25)
+        Math.min(1, (progress - 0.55) / 0.2)
       );
 
-      campaignTitle.style.opacity = 1 - titleProgress;
-      shelterTitle.style.opacity = titleProgress;
+      const titleSmooth =
+        titleProgress * titleProgress * (3 - 2 * titleProgress);
+
+      campaignTitle.style.opacity = 1 - titleSmooth;
+      shelterTitle.style.opacity = titleSmooth;
     };
 
     const handleScroll = () => {
@@ -67,7 +79,6 @@ export default function CampaignSection() {
   return (
     <section ref={sectionRef} className="campaign-section">
       <div className="campaign-stage">
-
         <div
           ref={imageRef}
           className="campaign-image-container"
@@ -94,7 +105,6 @@ export default function CampaignSection() {
             HOCICOS CONTENTOS
           </div>
         </div>
-
       </div>
     </section>
   );
