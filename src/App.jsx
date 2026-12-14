@@ -158,6 +158,26 @@ function App() {
       {/* NOVENA SECCION - CAMPAÑAS */}
       
 <CampaignSection />
+
+      {/* DECIMA SECCION - VIDEO CASO HOCICOS CONTENTOS */}
+
+<section className="demoreel">
+  <div className="demoreel-container">
+    <video
+      className="demoreel-video"
+      controls
+      preload="metadata"
+      playsInline
+    >
+      <source
+        src={`${import.meta.env.BASE_URL}videocaso_hc.mp4`}
+        type="video/mp4"
+      />
+
+      Tu navegador no admite la reproducción de videos.
+    </video>
+  </div>
+</section>
       
     </main>
   );
