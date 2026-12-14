@@ -12,6 +12,7 @@ import ParagraphSection from './components/ParagraphSection';
 import InfiniteSpiral from './components/InfiniteSpiral';
 import PublicationCarousel from './components/PublicationCarousel';
 import CenterParagraph from './components/CenterParagraph';
+import YouTubePlayer from './components/YouTubePlayer';
 import './App.css';
 
 const integrantes = [
@@ -166,30 +167,7 @@ function App() {
 
       {/* DECIMA SECCION - VIDEO CASO HOCICOS CONTENTOS */}
 
-<section className="demoreel" ref={videoSectionRef}>
-
-  <motion.div
-    className="demoreel-container"
-    style={{ scale: videoScale }}
-  >
-
-    <div className="demoreel-video-wrapper">
-
-      <iframe
-        className="demoreel-youtube"
-        src="https://www.youtube.com/embed/b3rNUhDqciM"
-        title="Video de Portfolio Fénix"
-        frameBorder="0"
-        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-        referrerPolicy="strict-origin-when-cross-origin"
-        allowFullScreen
-      />
-
-    </div>
-
-  </motion.div>
-
-</section>
+<YouTubePlayer videoId="b3rNUhDqciM" />
 
       {/* UNDECIMA SECCION - PARRAFO */}
 
