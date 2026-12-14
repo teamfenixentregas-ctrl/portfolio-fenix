@@ -6,6 +6,7 @@ import WebProjects from './components/WebProjects';
 import DesignGallery from './components/DesignGallery';
 import AccordionGallery from './components/AccordionGallery';
 import ModelGallery from './components/ModelGallery';
+import CampaignSection from './components/CampaignSection';
 import './App.css';
 
 const integrantes = [
@@ -153,6 +154,10 @@ function App() {
       {/* OCTAVA SECCION - MODELOS 3D */}
 
 <ModelGallery />
+
+      {/* NOVENA SECCION - CAMPAÑAS */}
+      
+<CampaignSection />
       
     </main>
   );
