@@ -17,26 +17,26 @@ import './App.css';
 
 const integrantes = [
   {
-    nombre: 'Matías',
-    descripcion: 'Diseño y desarrollo creativo del proyecto.',
+    nombre: 'Évelin Gomes Romero',
+    descripcion: 'colocar un texto representativo',
     foto: '/foto_1.jpg',
     invertido: false
   },
   {
-    nombre: 'Lucía',
-    descripcion: 'Comunicación y desarrollo de ideas.',
+    nombre: 'Tomás Martorello',
+    descripcion: 'colocar un texto representativo',
     foto: '/foto_2.jpg',
     invertido: true
   },
   {
-    nombre: 'Santiago',
-    descripcion: 'Programación y soluciones digitales.',
+    nombre: 'Tomás Rein',
+    descripcion: 'colocar un texto representativo',
     foto: '/foto_3.jpg',
     invertido: false
   },
   {
-    nombre: 'Valentina',
-    descripcion: 'Identidad visual y creatividad.',
+    nombre: 'Cristian Castro',
+    descripcion: 'colocar un texto representativo',
     foto: '/foto_4.jpg',
     invertido: true
   }
