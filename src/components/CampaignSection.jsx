@@ -1,106 +1,89 @@
-import { useEffect, useRef } from 'react';
+import { useRef } from 'react';
+import {
+  motion,
+  useScroll,
+  useTransform
+} from 'motion/react';
+
 import './CampaignSection.css';
 
 export default function CampaignSection() {
   const sectionRef = useRef(null);
-  const imageRef = useRef(null);
-  const campaignTitleRef = useRef(null);
-  const shelterTitleRef = useRef(null);
 
-  useEffect(() => {
-    const section = sectionRef.current;
-    const image = imageRef.current;
-    const campaignTitle = campaignTitleRef.current;
-    const shelterTitle = shelterTitleRef.current;
+  // Detectamos el avance del scroll dentro de la sección
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ['start start', 'end end']
+  });
 
-    if (!section || !image || !campaignTitle || !shelterTitle) return;
+  // Expansión de la imagen
+  const imageWidth = useTransform(
+    scrollYProgress,
+    [0, 0.8],
+    ['240px', '100vw']
+  );
 
-    let frame;
+  const imageHeight = useTransform(
+    scrollYProgress,
+    [0, 0.8],
+    ['135px', '100vh']
+  );
 
-    const updateAnimation = () => {
-      const rect = section.getBoundingClientRect();
-      const distance = section.offsetHeight - window.innerHeight;
+  const imageRadius = useTransform(
+    scrollYProgress,
+    [0, 0.8],
+    ['12px', '0px']
+  );
 
-      const progress = Math.max(
-        0,
-        Math.min(1, -rect.top / distance)
-      );
+  // Transición entre títulos
+  const firstTitleOpacity = useTransform(
+    scrollYProgress,
+    [0.65, 0.85],
+    [1, 0]
+  );
 
-      // Suavizado de la expansión
-      const expand = Math.min(progress / 0.8, 1);
-      const smooth = expand * expand * (3 - 2 * expand);
-
-      // El contenedor se expande
-      const width = 240 + (window.innerWidth - 240) * smooth;
-      const height = 135 + (window.innerHeight - 135) * smooth;
-
-      image.style.width = `${width}px`;
-      image.style.height = `${height}px`;
-      image.style.borderRadius = `${12 * (1 - smooth)}px`;
-
-      // La imagen aumenta ligeramente su escala
-      const scale = 1.05 + smooth * 0.08;
-      const img = image.querySelector('img');
-      if (img) {
-        img.style.transform = `scale(${scale})`;
-      }
-
-      // Transición de los títulos
-      const titleProgress = Math.max(
-        0,
-        Math.min(1, (progress - 0.65) / 0.2)
-      );
-
-      campaignTitle.style.opacity = 1 - titleProgress;
-      shelterTitle.style.opacity = titleProgress;
-    };
-
-    const handleScroll = () => {
-      cancelAnimationFrame(frame);
-      frame = requestAnimationFrame(updateAnimation);
-    };
-
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    window.addEventListener('resize', handleScroll);
-
-    updateAnimation();
-
-    return () => {
-      window.removeEventListener('scroll', handleScroll);
-      window.removeEventListener('resize', handleScroll);
-      cancelAnimationFrame(frame);
-    };
-  }, []);
+  const secondTitleOpacity = useTransform(
+    scrollYProgress,
+    [0.65, 0.85],
+    [0, 1]
+  );
 
   return (
-    <section ref={sectionRef} className="campaign-section">
+    <section
+      className="campaign-section"
+      ref={sectionRef}
+    >
       <div className="campaign-stage">
-        <div
-          ref={imageRef}
+
+        <motion.h2
+          className="campaign-title"
+          style={{ opacity: firstTitleOpacity }}
+        >
+          Campaña
+        </motion.h2>
+
+        <motion.div
           className="campaign-image-container"
+          style={{
+            width: imageWidth,
+            height: imageHeight,
+            borderRadius: imageRadius
+          }}
         >
           <img
-            src="/hc_banner.jpg"
-            alt="Colaboración con Hocicos Contentos"
+            src={`${import.meta.env.BASE_URL}hc_banner.jpg`}
+            alt="Campaña Hocicos Contentos"
             className="campaign-image"
           />
+        </motion.div>
 
-          <div className="campaign-image-overlay" />
+        <motion.h2
+          className="campaign-title campaign-second-title"
+          style={{ opacity: secondTitleOpacity }}
+        >
+          Hocicos contentos
+        </motion.h2>
 
-          <div
-            ref={campaignTitleRef}
-            className="campaign-title"
-          >
-            CAMPAÑAS
-          </div>
-
-          <div
-            ref={shelterTitleRef}
-            className="campaign-title campaign-shelter-title"
-          >
-            HOCICOS CONTENTOS
-          </div>
-        </div>
       </div>
     </section>
   );
