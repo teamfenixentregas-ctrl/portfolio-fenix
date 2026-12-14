@@ -17,7 +17,7 @@ import './App.css';
 
 const integrantes = [
   {
-    nombre: 'Évelin Gomes Romero',
+    nombre: 'Evelyn Gomes Romero',
     descripcion: 'colocar un texto representativo',
     foto: '/foto_1.jpg',
     invertido: false
