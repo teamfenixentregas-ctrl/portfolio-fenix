@@ -96,31 +96,6 @@ const Particles = ({
         ctx.fill();
         ctx.shadowBlur = 0;
 
-        {/* // Conexiones entre partículas cercanas
-        for (let j = i + 1; j < particles.length; j++) {
-          const other = particles[j];
-
-          const dx = p.x - other.x;
-          const dy = p.y - other.y;
-
-          const distance = Math.sqrt(dx * dx + dy * dy);
-
-          if (distance < connectionDistance) {
-            const opacity =
-              (1 - distance / connectionDistance) * 0.22;
-
-            ctx.beginPath();
-            ctx.moveTo(p.x, p.y);
-            ctx.lineTo(other.x, other.y);
-
-            ctx.strokeStyle = `rgba(255,255,255,${opacity})`;
-            ctx.lineWidth = 0.6;
-            ctx.stroke();
-          }
-        }
-      });
-      */}
-
       if (!reducedMotion) {
         animationId = requestAnimationFrame(draw);
       }
