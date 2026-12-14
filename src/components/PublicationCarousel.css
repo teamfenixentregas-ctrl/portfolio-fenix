@@ -10,7 +10,8 @@
   grid-template-columns: 1fr 1fr;
   align-items: center;
 
-  padding: 80px 10%;
+  padding: 80px 7%;
+  column-gap: 60px;
   overflow: hidden;
 }
 
@@ -18,7 +19,10 @@
 
 .publication-info {
   max-width: 480px;
-  padding-right: 30px;
+  width: 100%;
+  padding-right: 0;
+  margin-left: auto;
+  margin-right: 0;
 
   display: flex;
   flex-direction: column;
