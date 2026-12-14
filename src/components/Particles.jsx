@@ -45,7 +45,7 @@ const Particles = ({
         () => ({
           x: Math.random() * width,
           y: Math.random() * height,
-          radius: Math.random() * 1.5 + 0.5,
+          radius: Math.random() * 2.5 + 1.5,
           alpha: Math.random() * 0.7 + 0.2,
           phase: Math.random() * Math.PI * 2,
           vx: (Math.random() - 0.5) * speed,
@@ -91,12 +91,12 @@ const Particles = ({
         ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
 
         ctx.fillStyle = `rgba(255,255,255,${opacity})`;
-        ctx.shadowBlur = 12;
+        ctx.shadowBlur = 18;
         ctx.shadowColor = 'rgba(255,255,255,0.8)';
         ctx.fill();
         ctx.shadowBlur = 0;
 
-        // Conexiones entre partículas cercanas
+        {/* // Conexiones entre partículas cercanas
         for (let j = i + 1; j < particles.length; j++) {
           const other = particles[j];
 
@@ -119,6 +119,7 @@ const Particles = ({
           }
         }
       });
+      */}
 
       if (!reducedMotion) {
         animationId = requestAnimationFrame(draw);
