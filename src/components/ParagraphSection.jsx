@@ -4,11 +4,9 @@ function ParagraphSection() {
   return (
     <section className="paragraph-section">
       <p>
-        Creamos ideas, desarrollamos experiencias y
-        transformamos conceptos en proyectos que conectan
-        con las personas. Creemos que la creatividad no tiene
-        límites y que cada desafío es una oportunidad para
-        hacer algo extraordinario.
+        Buscamos dar visibilidad a los animales del refugio
+        y conseguir apoyo de diferentes lugares como marcas
+        o personas con sus donaciones monetarias o de alimentos.
       </p>
     </section>
   );
