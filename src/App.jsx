@@ -14,6 +14,7 @@ import InfiniteSpiral from './components/InfiniteSpiral';
 import PublicationCarousel from './components/PublicationCarousel';
 import CenterParagraph from './components/CenterParagraph';
 import YouTubePlayer from './components/YouTubePlayer';
+import LogoSection from './components/LogoSection';
 import './App.css';
 
 const integrantes = [
@@ -218,6 +219,10 @@ function App() {
       {/* CUATRIGECIMA SECCION - CIERRE CAMPAÑA */}
 
       <CenterParagraph />
+
+      {/* ULTIMA SECCION - CIERRE PORTFOLIO */}
+
+      <LogoSection />
       
     </main>
   );
