@@ -26,37 +26,33 @@ export default function CampaignSection() {
         Math.min(1, -rect.top / distance)
       );
 
-      // Expansión progresiva
-      const expand = Math.min(progress / 0.85, 1);
+      // Suavizado de la expansión
+      const expand = Math.min(progress / 0.8, 1);
       const smooth = expand * expand * (3 - 2 * expand);
 
-      // El contenedor revela la imagen progresivamente
+      // El contenedor se expande
       const width = 240 + (window.innerWidth - 240) * smooth;
       const height = 135 + (window.innerHeight - 135) * smooth;
 
       image.style.width = `${width}px`;
       image.style.height = `${height}px`;
-      image.style.borderRadius = `${14 * (1 - smooth)}px`;
+      image.style.borderRadius = `${12 * (1 - smooth)}px`;
 
-      // Ligero aumento inicial que termina en escala normal
-      const scale = 1.12 - (0.12 * smooth);
-
-      const img = image.querySelector('.campaign-image');
+      // La imagen aumenta ligeramente su escala
+      const scale = 1.05 + smooth * 0.08;
+      const img = image.querySelector('img');
       if (img) {
         img.style.transform = `scale(${scale})`;
       }
 
-      // Transición de títulos
+      // Transición de los títulos
       const titleProgress = Math.max(
         0,
-        Math.min(1, (progress - 0.55) / 0.2)
+        Math.min(1, (progress - 0.65) / 0.2)
       );
 
-      const titleSmooth =
-        titleProgress * titleProgress * (3 - 2 * titleProgress);
-
-      campaignTitle.style.opacity = 1 - titleSmooth;
-      shelterTitle.style.opacity = titleSmooth;
+      campaignTitle.style.opacity = 1 - titleProgress;
+      shelterTitle.style.opacity = titleProgress;
     };
 
     const handleScroll = () => {
