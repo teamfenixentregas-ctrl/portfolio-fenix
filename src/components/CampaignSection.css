@@ -23,7 +23,7 @@
   height: 135px;
   flex-shrink: 0;
   overflow: hidden;
-  border-radius: 16px;
+  border-radius: 14px;
   background: #151515;
   will-change: width, height, border-radius;
 }
@@ -36,6 +36,8 @@
   object-fit: cover;
   object-position: center;
   display: block;
+  transform: scale(1.12);
+  will-change: transform;
 }
 
 .campaign-image-overlay {
@@ -43,10 +45,11 @@
   inset: 0;
   background: linear-gradient(
     to bottom,
-    rgba(0,0,0,0.05),
-    rgba(0,0,0,0.15) 40%,
-    rgba(0,0,0,0.65)
+    rgba(0,0,0,0.12),
+    rgba(0,0,0,0.15) 45%,
+    rgba(0,0,0,0.55)
   );
+  pointer-events: none;
 }
 
 .campaign-title {
@@ -56,20 +59,23 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 15px;
+  padding: 8px;
   text-align: center;
-  font-size: clamp(20px, 5vw, 65px);
+  font-size: clamp(20px, 4vw, 65px);
   font-weight: 900;
-  letter-spacing: 3px;
-  line-height: 1.1;
+  letter-spacing: 2px;
+  line-height: 1;
   color: white;
-  text-shadow: 0 3px 15px rgba(0,0,0,0.5);
+  text-shadow: 0 3px 15px rgba(0,0,0,0.6);
   pointer-events: none;
+  white-space: nowrap;
+  will-change: opacity;
 }
 
 .campaign-shelter-title {
   opacity: 0;
-  font-size: clamp(19px, 5vw, 68px);
+  font-size: clamp(19px, 4vw, 68px);
+  letter-spacing: 2px;
 }
 
 @media (max-width: 650px) {
@@ -78,16 +84,18 @@
   }
 
   .campaign-image-container {
-    width: 220px;
-    height: 124px;
+    width: 240px;
+    height: 135px;
   }
 
   .campaign-title {
     font-size: 23px;
-    letter-spacing: 2px;
+    letter-spacing: 1.5px;
+    padding: 6px;
   }
 
   .campaign-shelter-title {
-    font-size: 20px;
+    font-size: 19px;
+    letter-spacing: 1px;
   }
 }
