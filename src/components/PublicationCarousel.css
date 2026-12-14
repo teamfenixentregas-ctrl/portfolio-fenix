@@ -1,0 +1,182 @@
+/* SECCION PUBLICACIONES */
+
+.publication-section {
+  min-height: 100vh;
+  width: 100%;
+  background: #080808;
+  color: #ffffff;
+
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+
+  padding: 80px 10%;
+  overflow: hidden;
+}
+
+/* TEXTO IZQUIERDO */
+
+.publication-info {
+  max-width: 480px;
+  padding-right: 30px;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+
+  text-align: left;
+}
+
+.publication-label {
+  display: block;
+  color: #999999;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 4px;
+  margin-bottom: 25px;
+}
+
+.publication-info h2 {
+  font-size: clamp(40px, 5vw, 68px);
+  line-height: 1.05;
+  font-weight: 800;
+  letter-spacing: -2px;
+  margin: 0 0 25px;
+}
+
+.publication-info p {
+  color: #aaaaaa;
+  font-size: 16px;
+  line-height: 1.8;
+  max-width: 420px;
+  margin: 0;
+}
+
+/* CARRUSEL */
+
+.publication-carousel {
+  width: 100%;
+  height: 650px;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  overflow: hidden;
+}
+
+.publication-image-container {
+  position: relative;
+
+  width: 100%;
+  max-width: 460px;
+  height: 560px;
+
+  overflow: hidden;
+  border-radius: 10px;
+  background: #111111;
+}
+
+/* IMAGENES */
+
+.publication-image {
+  position: absolute;
+  inset: 0;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: contain;
+
+  opacity: 0;
+  transform: scale(1.04);
+
+  transition:
+    opacity 1s ease,
+    transform 1.5s cubic-bezier(0.22, 1, 0.36, 1);
+
+  pointer-events: none;
+  user-select: none;
+}
+
+.publication-image.visible {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* TABLETS */
+
+@media (max-width: 900px) {
+
+  .publication-section {
+    padding: 70px 6%;
+  }
+
+  .publication-carousel {
+    height: 550px;
+  }
+
+  .publication-image-container {
+    height: 480px;
+  }
+
+}
+
+/* CELULARES */
+
+@media (max-width: 650px) {
+
+  .publication-section {
+    min-height: auto;
+
+    grid-template-columns: 1fr;
+
+    padding: 70px 6%;
+    gap: 30px;
+  }
+
+  .publication-info {
+    padding-right: 0;
+    text-align: center;
+    align-items: center;
+    margin: 0 auto;
+  }
+
+  .publication-info h2 {
+    font-size: 42px;
+  }
+
+  .publication-info p {
+    font-size: 14px;
+    margin: 0 auto;
+  }
+
+  .publication-carousel {
+    height: 460px;
+  }
+
+  .publication-image-container {
+    max-width: 380px;
+    height: 430px;
+  }
+
+}
+
+/* PANTALLAS PEQUEÑAS */
+
+@media (max-width: 380px) {
+
+  .publication-carousel {
+    height: 390px;
+  }
+
+  .publication-image-container {
+    height: 360px;
+  }
+
+  .publication-info h2 {
+    font-size: 36px;
+  }
+
+}
