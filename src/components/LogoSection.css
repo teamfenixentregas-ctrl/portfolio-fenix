@@ -18,4 +18,5 @@
   max-height: 95vh;
 
   object-fit: contain;
+  transform: translateX(-20px);
 }
