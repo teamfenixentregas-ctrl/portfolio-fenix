@@ -12,17 +12,18 @@
   height: 100vh;
   height: 100svh;
   display: flex;
-  align-items: center;
   justify-content: center;
+  align-items: center;
   overflow: hidden;
 }
 
 .campaign-intro {
   position: absolute;
   top: 12%;
+  left: 0;
   width: 100%;
-  z-index: 3;
   text-align: center;
+  z-index: 3;
   pointer-events: none;
 }
 
@@ -41,14 +42,14 @@
 
 .campaign-image-container {
   position: relative;
+  width: 280px;
+  height: 158px;
+  max-width: 100vw;
   flex-shrink: 0;
   overflow: hidden;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  border-radius: 18px;
   background: #151515;
-  max-width: 100vw;
-  will-change: width, height;
+  will-change: width, height, border-radius;
 }
 
 .campaign-image {
@@ -77,6 +78,7 @@
   right: 5%;
   bottom: 15%;
   text-align: center;
+  opacity: 0;
   pointer-events: none;
 }
 
