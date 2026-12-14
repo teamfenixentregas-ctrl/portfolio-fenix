@@ -206,6 +206,41 @@ body {
   background: #000000;
 }
 
+/* VIDEO DE YOUTUBE */
+
+.demoreel-video-wrapper {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+
+  max-height: 75vh;
+
+  overflow: hidden;
+  border-radius: 10px;
+  background: #000000;
+}
+
+.demoreel-youtube {
+  position: absolute;
+  inset: 0;
+
+  width: 100%;
+  height: 100%;
+
+  border: none;
+}
+
+/* CELULARES */
+
+@media (max-width: 650px) {
+
+  .demoreel-video-wrapper {
+    border-radius: 6px;
+    max-height: none;
+  }
+
+}
+
 /* ADAPTACION PARA CELULARES */
 
 @media (max-width: 650px) {
