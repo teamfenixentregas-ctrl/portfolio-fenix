@@ -55,51 +55,48 @@ const Particles = ({
     };
 
     const draw = () => {
-      ctx.clearRect(0, 0, width, height);
+  ctx.clearRect(0, 0, width, height);
 
-      particles.forEach((p, i) => {
-        if (!reducedMotion) {
-          p.x += p.vx;
-          p.y += p.vy;
-          p.phase += 0.015;
+  particles.forEach((p) => {
+    if (!reducedMotion) {
+      p.x += p.vx;
+      p.y += p.vy;
+      p.phase += 0.015;
 
-          // Movimiento suave del cursor
-          const dx = p.x - mouse.x;
-          const dy = p.y - mouse.y;
-          const distance = Math.sqrt(dx * dx + dy * dy);
+      const dx = p.x - mouse.x;
+      const dy = p.y - mouse.y;
+      const distance = Math.sqrt(dx * dx + dy * dy);
 
-          if (distance < 130 && distance > 0) {
-            const force = (130 - distance) / 130;
+      if (distance < 130 && distance > 0) {
+        const force = (130 - distance) / 130;
 
-            p.x += (dx / distance) * force * 1.2;
-            p.y += (dy / distance) * force * 1.2;
-          }
-
-          // Mantener las partículas dentro del canvas
-          if (p.x < 0) p.x = width;
-          if (p.x > width) p.x = 0;
-          if (p.y < 0) p.y = height;
-          if (p.y > height) p.y = 0;
-        }
-
-        // Parpadeo
-        const opacity =
-          p.alpha * (0.7 + Math.sin(p.phase) * 0.3);
-
-        // Brillo
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
-
-        ctx.fillStyle = `rgba(255,255,255,${opacity})`;
-        ctx.shadowBlur = 18;
-        ctx.shadowColor = 'rgba(255,255,255,0.8)';
-        ctx.fill();
-        ctx.shadowBlur = 0;
-
-      if (!reducedMotion) {
-        animationId = requestAnimationFrame(draw);
+        p.x += (dx / distance) * force * 1.2;
+        p.y += (dy / distance) * force * 1.2;
       }
-    };
+
+      if (p.x < 0) p.x = width;
+      if (p.x > width) p.x = 0;
+      if (p.y < 0) p.y = height;
+      if (p.y > height) p.y = 0;
+    }
+
+    const opacity =
+      p.alpha * (0.7 + Math.sin(p.phase) * 0.3);
+
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+
+    ctx.fillStyle = `rgba(255,255,255,${opacity})`;
+    ctx.shadowBlur = 18;
+    ctx.shadowColor = 'rgba(255,255,255,0.8)';
+    ctx.fill();
+    ctx.shadowBlur = 0;
+  });
+
+  if (!reducedMotion) {
+    animationId = requestAnimationFrame(draw);
+  }
+};
 
     const handleMouseMove = (event) => {
       const rect = canvas.getBoundingClientRect();
