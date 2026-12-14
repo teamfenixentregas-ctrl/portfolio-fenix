@@ -9,6 +9,7 @@ import ModelGallery from './components/ModelGallery';
 import CampaignSection from './components/CampaignSection';
 import OptionWheel from './components/OptionWheel';
 import ParagraphSection from './components/ParagraphSection';
+import InfiniteSpiral from './components/InfiniteSpiral';
 import './App.css';
 
 const integrantes = [
@@ -188,6 +189,10 @@ function App() {
       {/* DUODECIMA SECCION - RUEDA DE ADOPCIONES */}
 
 <OptionWheel />
+
+      {/* TRIGECIMA SECCION - ESPIRAL DE STICKERS */}
+
+  <InfiniteSpiral />
       
     </main>
   );
