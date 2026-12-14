@@ -1,5 +1,3 @@
-/* SECCION RUEDA DE ADOPCIONES */
-
 .adoption-section {
   min-height: 100vh;
   width: 100%;
@@ -12,7 +10,7 @@
   overflow: hidden;
 }
 
-/* CONTENEDOR DE LA RUEDA */
+/* RUEDA */
 
 .adoption-wheel-container {
   width: 100%;
@@ -29,61 +27,57 @@
   width: 100%;
   max-width: 430px;
   height: 100%;
-  perspective: 900px;
   overflow: hidden;
 }
 
-/* ELEMENTOS DE LA RUEDA */
+/* NOMBRES */
 
 .wheel-item {
   position: absolute;
   top: 50%;
-  left: 12%;
-  width: 76%;
+  left: 5%;
+  width: 90%;
   height: 65px;
+
   display: flex;
-  align-items: center;
   justify-content: center;
+  align-items: center;
 
   font-size: 30px;
   font-weight: 700;
   letter-spacing: 1px;
 
   color: #777777;
-  opacity: 0.35;
-
-  transform-origin: center center;
+  opacity: 0.25;
 
   transform:
-    translateY(calc(var(--offset) * 76px))
-    rotate(calc(var(--offset) * -9deg))
+    translateY(calc(-50% + var(--offset) * 76px))
     scale(0.85);
 
   transition:
-    transform 0.8s cubic-bezier(0.22, 1, 0.36, 1),
-    opacity 0.8s ease,
-    color 0.8s ease,
-    font-size 0.8s ease;
+    transform 1s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 1s ease,
+    color 1s ease,
+    font-size 1s ease;
 
   white-space: nowrap;
   pointer-events: none;
 }
 
-/* ELEMENTO CENTRAL */
+/* NOMBRE CENTRAL */
 
 .wheel-item.active {
   color: #ffffff;
   opacity: 1;
-  font-size: 43px;
+  font-size: 44px;
   font-weight: 800;
 
   transform:
-    translateY(0)
-    rotate(0deg)
-    scale(1.1);
+    translateY(-50%)
+    scale(1.08);
 }
 
-/* ELEMENTOS CERCANOS */
+/* NOMBRES CERCANOS */
 
 .wheel-item:nth-child(3),
 .wheel-item:nth-child(5) {
@@ -91,7 +85,7 @@
   color: #aaaaaa;
 }
 
-/* DESVANECIMIENTO SUPERIOR E INFERIOR */
+/* DESVANECIMIENTO */
 
 .adoption-wheel-container::before,
 .adoption-wheel-container::after {
@@ -106,23 +100,15 @@
 
 .adoption-wheel-container::before {
   top: 0;
-  background: linear-gradient(
-    to bottom,
-    #080808,
-    transparent
-  );
+  background: linear-gradient(to bottom, #080808, transparent);
 }
 
 .adoption-wheel-container::after {
   bottom: 0;
-  background: linear-gradient(
-    to top,
-    #080808,
-    transparent
-  );
+  background: linear-gradient(to top, #080808, transparent);
 }
 
-/* INFORMACION DE ADOPCION */
+/* TEXTO */
 
 .adoption-info {
   max-width: 480px;
@@ -157,10 +143,9 @@
   margin: 0;
 }
 
-/* ADAPTACION PARA CELULARES */
+/* CELULARES */
 
 @media (max-width: 750px) {
-
   .adoption-section {
     min-height: auto;
     grid-template-columns: 1fr;
@@ -179,18 +164,15 @@
   .wheel-item {
     font-size: 25px;
     height: 58px;
+
     transform:
-      translateY(calc(var(--offset) * 58px))
-      rotate(calc(var(--offset) * -9deg))
+      translateY(calc(-50% + var(--offset) * 58px))
       scale(0.85);
   }
 
   .wheel-item.active {
     font-size: 36px;
-    transform:
-      translateY(0)
-      rotate(0deg)
-      scale(1.1);
+    transform: translateY(-50%) scale(1.08);
   }
 
   .adoption-info {
@@ -199,31 +181,19 @@
     text-align: center;
   }
 
-  .adoption-label {
-    margin-bottom: 18px;
-  }
-
   .adoption-info h2 {
     font-size: 38px;
   }
 
   .adoption-info p {
     font-size: 14px;
-    line-height: 1.7;
     margin: 0 auto;
   }
 }
 
-/* PANTALLAS MUY PEQUEÑAS */
-
 @media (max-width: 380px) {
-
   .adoption-wheel-container {
     height: 340px;
-  }
-
-  .wheel-item {
-    font-size: 22px;
   }
 
   .wheel-item.active {
@@ -234,8 +204,6 @@
     font-size: 32px;
   }
 }
-
-/* RESPETAR PREFERENCIAS DE MOVIMIENTO */
 
 @media (prefers-reduced-motion: reduce) {
   .wheel-item {
