@@ -3,12 +3,16 @@ import './InfiniteSpiral.css';
 function InfiniteSpiral() {
   const base = import.meta.env.BASE_URL;
 
-  const stickers = Array.from({ length: 8 }, (_, index) => ({
-    id: index + 1,
-    src: `${base}sticker_${index + 1}.png`,
-    angle: (index * 360) / 8,
-    vertical: (index - 3) * 65
-  }));
+  const stickers = Array.from({ length: 8 }, (_, index) => {
+    const angle = (index * 360) / 8;
+
+    return {
+      id: index + 1,
+      src: `${base}sticker_${index + 1}.png`,
+      angle,
+      vertical: (index - 3.5) * 65
+    };
+  });
 
   return (
     <section className="spiral-section">
@@ -36,7 +40,7 @@ function InfiniteSpiral() {
 
       </div>
 
-      {/* ANIMACION DERECHA */}
+      {/* ESPIRAL 3D */}
 
       <div className="spiral-visual">
 
@@ -45,6 +49,7 @@ function InfiniteSpiral() {
           <div className="spiral-rotation">
 
             {stickers.map((sticker) => (
+
               <div
                 className="spiral-image"
                 key={sticker.id}
@@ -61,6 +66,7 @@ function InfiniteSpiral() {
                 />
 
               </div>
+
             ))}
 
           </div>
