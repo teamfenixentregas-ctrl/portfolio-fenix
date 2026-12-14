@@ -1,43 +1,60 @@
-import { useRef } from 'react';
-import {
-  motion,
-  useScroll,
-  useTransform,
-} from 'framer-motion';
-
+import { useEffect, useRef } from 'react';
 import './CampaignSection.css';
 
 export default function CampaignSection() {
   const sectionRef = useRef(null);
+  const imageRef = useRef(null);
+  const titleRef = useRef(null);
 
-  const { scrollYProgress } = useScroll({
-    target: sectionRef,
-    offset: ['start start', 'end end'],
-  });
+  useEffect(() => {
+    const section = sectionRef.current;
+    const image = imageRef.current;
+    const title = titleRef.current;
 
-  const width = useTransform(
-    scrollYProgress,
-    [0, 0.65],
-    ['280px', '100vw']
-  );
+    if (!section || !image || !title) return;
 
-  const height = useTransform(
-    scrollYProgress,
-    [0, 0.65],
-    ['158px', '100vh']
-  );
+    let frame;
 
-  const radius = useTransform(
-    scrollYProgress,
-    [0, 0.65],
-    ['18px', '0px']
-  );
+    const updateAnimation = () => {
+      const rect = section.getBoundingClientRect();
+      const distance = section.offsetHeight - window.innerHeight;
 
-  const titleOpacity = useTransform(
-    scrollYProgress,
-    [0.45, 0.7],
-    [0, 1]
-  );
+      const progress = Math.max(
+        0,
+        Math.min(1, -rect.top / distance)
+      );
+
+      const expand = Math.min(progress / 0.65, 1);
+
+      const width = 280 + (window.innerWidth - 280) * expand;
+      const height = 158 + (window.innerHeight - 158) * expand;
+
+      image.style.width = `${width}px`;
+      image.style.height = `${height}px`;
+      image.style.borderRadius = `${18 * (1 - expand)}px`;
+
+      title.style.opacity = Math.max(
+        0,
+        Math.min(1, (progress - 0.45) / 0.2)
+      );
+    };
+
+    const handleScroll = () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(updateAnimation);
+    };
+
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    window.addEventListener('resize', handleScroll);
+
+    updateAnimation();
+
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+      window.removeEventListener('resize', handleScroll);
+      cancelAnimationFrame(frame);
+    };
+  }, []);
 
   return (
     <section ref={sectionRef} className="campaign-section">
@@ -48,9 +65,9 @@ export default function CampaignSection() {
           <h2>CAMPAÑAS</h2>
         </div>
 
-        <motion.div
+        <div
+          ref={imageRef}
           className="campaign-image-container"
-          style={{ width, height, borderRadius: radius }}
         >
           <img
             src="/hc_banner.jpg"
@@ -60,15 +77,15 @@ export default function CampaignSection() {
 
           <div className="campaign-image-overlay" />
 
-          <motion.div
+          <div
+            ref={titleRef}
             className="campaign-shelter"
-            style={{ opacity: titleOpacity }}
           >
             <p>JUNTOS PODEMOS HACER LA DIFERENCIA</p>
             <h2>HOCICOS CONTENTOS</h2>
             <span>Una colaboración para cambiar vidas.</span>
-          </motion.div>
-        </motion.div>
+          </div>
+        </div>
 
       </div>
     </section>
