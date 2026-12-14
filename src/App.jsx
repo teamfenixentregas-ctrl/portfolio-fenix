@@ -167,7 +167,30 @@ function App() {
 
       {/* DECIMA SECCION - VIDEO CASO HOCICOS CONTENTOS */}
 
-<YouTubePlayer videoId="b3rNUhDqciM" />
+<section className="demoreel" ref={videoSectionRef}>
+
+  <motion.div
+    className="demoreel-container"
+    style={{ scale: videoScale }}
+  >
+
+    <div className="demoreel-video-wrapper">
+
+      <iframe
+        className="demoreel-youtube"
+        src="https://www.youtube.com/embed/b3rNUhDqciM"
+        title="Video de Portfolio Fénix"
+        frameBorder="0"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        referrerPolicy="strict-origin-when-cross-origin"
+        allowFullScreen
+      />
+
+    </div>
+
+  </motion.div>
+
+</section>
 
       {/* UNDECIMA SECCION - PARRAFO */}
 
