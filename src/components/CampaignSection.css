@@ -95,19 +95,6 @@
   will-change: opacity, transform;
 }
 
-.scroll-expand__hint {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 1.25rem;
-  text-align: center;
-  font-size: 13px;
-  letter-spacing: 2px;
-  color: rgba(255, 255, 255, 0.7);
-  pointer-events: none;
-  will-change: opacity, transform;
-}
-
 /* ADAPTACION PARA CELULARES */
 
 @media (max-width: 650px) {
@@ -118,9 +105,5 @@
   .scroll-expand__overlay h2 {
     font-size: clamp(35px, 10vw, 60px);
     letter-spacing: -1px;
-  }
-
-  .scroll-expand__hint {
-    font-size: 10px;
   }
 }
