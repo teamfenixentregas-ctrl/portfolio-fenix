@@ -13,9 +13,9 @@
 .logo-gif {
   display: block;
   width: 100%;
-  max-width: 1100px;
+  max-width: 1500px;
   height: auto;
-  max-height: 85vh;
+  max-height: 95vh;
 
   object-fit: contain;
 }
