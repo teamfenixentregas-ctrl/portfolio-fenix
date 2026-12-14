@@ -9,6 +9,20 @@ function PublicationCarousel() {
   ));
 
   const [current, setCurrent] = useState(0);
+  const [dimensions, setDimensions] = useState(null);
+
+  useEffect(() => {
+    const image = new Image();
+
+    image.src = images[current];
+
+    image.onload = () => {
+      setDimensions({
+        width: image.naturalWidth,
+        height: image.naturalHeight
+      });
+    };
+  }, [current]);
 
   useEffect(() => {
     const interval = setInterval(() => {
@@ -16,12 +30,10 @@ function PublicationCarousel() {
     }, 5000);
 
     return () => clearInterval(interval);
-  }, [images.length]);
+  }, []);
 
   return (
     <section className="publication-section">
-
-      {/* TEXTO IZQUIERDO */}
 
       <div className="publication-info">
 
@@ -45,11 +57,20 @@ function PublicationCarousel() {
 
       </div>
 
-      {/* CARRUSEL DERECHO */}
-
       <div className="publication-carousel">
 
-        <div className="publication-image-container">
+        <div
+          className="publication-image-container"
+          style={{
+            aspectRatio: dimensions
+              ? `${dimensions.width} / ${dimensions.height}`
+              : '1 / 1',
+            width: '100%',
+            maxWidth: dimensions
+              ? `${Math.min(650, 75 * dimensions.width / dimensions.height)}vh`
+              : '460px'
+          }}
+        >
 
           {images.map((image, index) => (
 
