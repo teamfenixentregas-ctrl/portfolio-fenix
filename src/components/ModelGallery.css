@@ -77,8 +77,6 @@
 .model-tv-screen {
   position: absolute;
 
-  /* AJUSTAR ESTAS MEDIDAS SEGUN TV_1.PNG */
-
   left: 18%;
   top: 12%;
 
@@ -92,9 +90,10 @@
   align-items: center;
 
   overflow: hidden;
+  background: #000;
 }
 
-/* MODELO GIF */
+/* VIDEOS 3D */
 
 .model-tv-gif {
   display: block;
@@ -105,6 +104,50 @@
   object-fit: contain;
 
   cursor: pointer;
+  transform-origin: center center;
+}
+
+/* EFECTO CAMBIO DE CANAL */
+
+.model-tv-transition {
+  position: absolute;
+  inset: 0;
+
+  z-index: 3;
+
+  pointer-events: none;
+
+  background: rgba(255, 255, 255, 0.85);
+
+  mix-blend-mode: screen;
+
+  animation: tv-static 0.5s ease-in-out forwards;
+}
+
+@keyframes tv-static {
+  0% {
+    opacity: 0;
+    transform: scaleY(0.01);
+  }
+
+  15% {
+    opacity: 1;
+    transform: scaleY(0.03);
+  }
+
+  35% {
+    opacity: 0.8;
+    transform: scaleY(1);
+  }
+
+  65% {
+    opacity: 0.3;
+  }
+
+  100% {
+    opacity: 0;
+    transform: scaleY(1);
+  }
 }
 
 /* FLECHAS DEL TELEVISOR */
@@ -231,7 +274,7 @@
   padding: 70px;
 }
 
-/* GIF AMPLIADO */
+/* VIDEO AMPLIADO */
 
 .model-modal-gif {
   display: block;
