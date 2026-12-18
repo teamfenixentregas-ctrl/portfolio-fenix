@@ -94,11 +94,15 @@ function ModelGallery() {
           <div className="model-tv-screen">
 
             <AnimatePresence mode="wait">
-              <motion.img
+              <motion.video
                 key={active}
-                src={`/360_${modelos[active]}.gif`}
-                alt={`Modelo 3D ${active + 1}`}
+                src={`/360_${modelos[active]}.mp4`}
                 className="model-tv-gif"
+                autoPlay
+                loop
+                muted
+                playsInline
+                preload="metadata"
                 initial={{ opacity: 0, scale: 0.96 }}
                 animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0, scale: 0.96 }}
@@ -184,14 +188,18 @@ function ModelGallery() {
               ‹
             </button>
 
-            {/* GIF AMPLIADO */}
+            {/* VIDEO AMPLIADO */}
 
             <AnimatePresence mode="wait">
-              <motion.img
+              <motion.video
                 key={selected}
-                src={`/360_${modelos[selected]}.gif`}
-                alt={`Modelo 3D ${selected + 1}`}
+                src={`/360_${modelos[selected]}.mp4`}
                 className="model-modal-gif"
+                autoPlay
+                loop
+                muted
+                playsInline
+                preload="metadata"
                 initial={{ opacity: 0, scale: 0.95 }}
                 animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0, scale: 0.95 }}
