@@ -138,7 +138,7 @@ function App() {
 
       {/* DECIMA SECCION - VIDEO CASO HOCICOS CONTENTOS */}
 
-<section className="demoreel" ref={videoSectionRef}>
+<section className="demoreel demoreel-white" ref={videoSectionRef}>
 
   <motion.div
     className="demoreel-container"
