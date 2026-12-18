@@ -2,6 +2,7 @@ import { useState, useEffect, useRef } from 'react';
 import { motion, useScroll, useTransform } from 'motion/react';
 import BlurText from './components/BlurText';
 import Particles from './components/Particles';
+import VideoCarousel from './components/VideoCarousel';
 import ReelCarousel from './components/ReelCarousel';
 import WebProjects from './components/WebProjects';
 import DesignGallery from './components/DesignGallery';
@@ -107,24 +108,9 @@ function App() {
         </div>
       </section>
 
-      {/* TERCERA SECCION - DEMOREEL */}
+      {/* TERCERA SECCION - CARRUSEL DE VIDEOS */}
 
-      <section className="demoreel" ref={videoSectionRef}>
-        <motion.div
-          className="demoreel-container"
-          style={{ scale: videoScale }}
-        >
-          <video
-            className="demoreel-video"
-            controls
-            preload="metadata"
-            playsInline
-          >
-            <source src="/demoreel.mp4" type="video/mp4" />
-            Tu navegador no admite la reproducción de videos.
-          </video>
-        </motion.div>
-      </section>
+<VideoCarousel />
       
       {/* CUARTA SECCION - CARRUSEL DE REELS */}
 
