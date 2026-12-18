@@ -6,7 +6,7 @@
   width: 100%;
   min-height: 100vh;
 
-background: #080808;
+  background: #080808;
 
   color: white;
 
@@ -18,6 +18,37 @@ background: #080808;
   align-items: center;
 
   overflow: hidden;
+
+  isolation: isolate;
+}
+
+/* FONDO PARTICLE RAYS */
+
+.particle-rays-canvas {
+  position: absolute;
+
+  inset: 0;
+
+  width: 100%;
+  height: 100%;
+
+  z-index: 0;
+
+  pointer-events: none;
+}
+
+/* CONTENIDO POR ENCIMA DEL FONDO */
+
+.web-projects-content {
+  position: relative;
+
+  z-index: 1;
+
+  width: 100%;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
 
 /* TITULO */
@@ -27,17 +58,11 @@ background: #080808;
   margin-bottom: 100px;
 }
 
-.web-projects-heading p {
-  font-size: 12px;
-  letter-spacing: 5px;
-  color: #888;
-  margin-bottom: 18px;
-}
-
 .web-projects-heading h2 {
   font-size: clamp(28px, 4vw, 48px);
   font-weight: 800;
   margin: 0;
+  color: #ffffff;
 }
 
 /* GRID */
