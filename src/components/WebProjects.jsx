@@ -175,9 +175,9 @@ function GradientASCII() {
 
           // DEGRADADO AZUL Y CELESTE
 
-          const red = Math.round(30 + intensity * 65);
-          const green = Math.round(55 + intensity * 145);
-          const blue = Math.round(100 + intensity * 155);
+          const red = Math.round(167 + intensity * 66);
+          const green = Math.round(139 + intensity * 76);
+          const blue = Math.round(250 + intensity * 5);
 
           ctx.fillStyle = `rgba(${red}, ${green}, ${blue}, ${intensity * 0.85})`;
 
