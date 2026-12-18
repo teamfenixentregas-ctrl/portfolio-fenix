@@ -48,24 +48,7 @@ function Grainient() {
       <div className="grainient-layer layer-one" />
       <div className="grainient-layer layer-two" />
       <div className="grainient-cursor" />
-
-      <svg className="grainient-noise" aria-hidden="true">
-        <filter id="grainient-noise-filter">
-          <feTurbulence
-            type="fractalNoise"
-            baseFrequency="0.85"
-            numOctaves="3"
-            stitchTiles="stitch"
-          />
-        </filter>
-
-        <rect
-          width="100%"
-          height="100%"
-          filter="url(#grainient-noise-filter)"
-          opacity="0.22"
-        />
-      </svg>
+      <div className="grainient-noise" />
     </div>
   );
 }
@@ -74,11 +57,7 @@ function WebProjects() {
   return (
     <section className="web-projects" id="proyectos-web">
 
-      {/* FONDO GRAINIENT */}
-
       <Grainient />
-
-      {/* CONTENIDO */}
 
       <div className="web-projects-content">
 
