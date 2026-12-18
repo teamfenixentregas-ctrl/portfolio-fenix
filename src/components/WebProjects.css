@@ -6,14 +6,30 @@
   width: 100%;
   min-height: 100vh;
 
-  background: linear-gradient(
-  to bottom,
-  #080808 0%,
-  #100a25 18%,
-  #1E1041 50%,
-  #100a25 82%,
-  #080808 100%
-);
+  background:
+  radial-gradient(
+    ellipse at 50% 45%,
+    rgba(140, 45, 255, 0.35) 0%,
+    transparent 55%
+  ),
+  radial-gradient(
+    ellipse at 25% 55%,
+    rgba(255, 35, 180, 0.22) 0%,
+    transparent 50%
+  ),
+  radial-gradient(
+    ellipse at 80% 40%,
+    rgba(40, 100, 255, 0.28) 0%,
+    transparent 50%
+  ),
+  linear-gradient(
+    to bottom,
+    #080808 0%,
+    #170b30 18%,
+    #321064 50%,
+    #170b30 82%,
+    #080808 100%
+  );
 
   color: white;
 
