@@ -3,10 +3,10 @@ import { AnimatePresence, motion } from 'motion/react';
 import './VideoCarousel.css';
 
 const videos = [
-  { titulo: 'Video 1', id: 'b3rNUhDqciM' },
-  { titulo: 'Video 2', id: 'b3rNUhDqciM' },
-  { titulo: 'Video 3', id: 'b3rNUhDqciM' },
-  { titulo: 'Video 4', id: 'b3rNUhDqciM' }
+  { titulo: 'Brandboard', id: 'aMkfzXhz0Ss' },
+  { titulo: 'Demoreel', id: 'SZgqgjPM26A' },
+  { titulo: 'Experiencia', id: 'b3rNUhDqciM' },
+  { titulo: 'Manifiesto', id: 'b3rNUhDqciM' }
 ];
 
 function VideoCarousel() {
@@ -73,10 +73,6 @@ function VideoCarousel() {
           </button>
 
         </div>
-
-        <p className="video-carousel-counter">
-          {String(actual + 1).padStart(2, '0')} / 04
-        </p>
 
       </div>
 
