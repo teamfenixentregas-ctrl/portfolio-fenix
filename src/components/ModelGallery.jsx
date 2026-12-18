@@ -93,6 +93,8 @@ function ModelGallery() {
 
           <div className="model-tv-screen">
 
+            {/* VIDEO CON EFECTO DE CAMBIO DE CANAL */}
+
             <AnimatePresence mode="wait">
               <motion.video
                 key={active}
@@ -103,11 +105,47 @@ function ModelGallery() {
                 muted
                 playsInline
                 preload="metadata"
-                initial={{ opacity: 0, scale: 0.96 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.96 }}
-                transition={{ duration: 0.3 }}
+
+                initial={{
+                  opacity: 0,
+                  scaleY: 0.01,
+                  scaleX: 0.8,
+                  filter: 'brightness(5)'
+                }}
+
+                animate={{
+                  opacity: 1,
+                  scaleY: 1,
+                  scaleX: 1,
+                  filter: 'brightness(1)'
+                }}
+
+                exit={{
+                  opacity: 0,
+                  scaleY: 0.01,
+                  scaleX: 0.8,
+                  filter: 'brightness(5)'
+                }}
+
+                transition={{
+                  duration: 0.35,
+                  ease: 'easeInOut'
+                }}
+
                 onClick={() => setSelected(active)}
+              />
+            </AnimatePresence>
+
+            {/* INTERFERENCIA DE TELEVISOR */}
+
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={`static-${active}`}
+                className="model-tv-transition"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: [0, 1, 0] }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.5 }}
               />
             </AnimatePresence>
 
@@ -200,10 +238,26 @@ function ModelGallery() {
                 muted
                 playsInline
                 preload="metadata"
-                initial={{ opacity: 0, scale: 0.95 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.95 }}
-                transition={{ duration: 0.25 }}
+
+                initial={{
+                  opacity: 0,
+                  scale: 0.95
+                }}
+
+                animate={{
+                  opacity: 1,
+                  scale: 1
+                }}
+
+                exit={{
+                  opacity: 0,
+                  scale: 0.95
+                }}
+
+                transition={{
+                  duration: 0.25
+                }}
+
                 onClick={(event) => event.stopPropagation()}
               />
             </AnimatePresence>
