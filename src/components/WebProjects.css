@@ -22,9 +22,9 @@
   isolation: isolate;
 }
 
-/* FONDO PARTICLE RAYS */
+/* FONDO GRADIENT ASCII */
 
-.particle-rays-canvas {
+.gradient-ascii-canvas {
   position: absolute;
 
   inset: 0;
@@ -34,10 +34,10 @@
 
   z-index: 0;
 
-  pointer-events: none;
+  pointer-events: auto;
 }
 
-/* CONTENIDO POR ENCIMA DEL FONDO */
+/* CONTENIDO */
 
 .web-projects-content {
   position: relative;
@@ -49,6 +49,8 @@
   display: flex;
   flex-direction: column;
   align-items: center;
+
+  pointer-events: none;
 }
 
 /* TITULO */
@@ -78,6 +80,8 @@
   justify-items: center;
 
   gap: 60px;
+
+  pointer-events: auto;
 }
 
 /* LOGOS */
