@@ -1,11 +1,18 @@
-/* QUINTA SECCION - PROYECTOS WEB */
-
 .web-projects {
   position: relative;
+
   width: 100%;
   min-height: 100vh;
 
-  background: #080808;
+  background: linear-gradient(
+  to bottom,
+  #080808 0%,
+  #100a25 18%,
+  #1E1041 50%,
+  #100a25 82%,
+  #080808 100%
+);
+
   color: white;
 
   padding: 120px 8%;
@@ -16,156 +23,30 @@
   align-items: center;
 
   overflow: hidden;
+
   isolation: isolate;
 }
 
-/* FONDO GRAINIENT */
+/* FONDO GRADIENT ASCII */
 
-.grainient-background {
+.gradient-ascii-canvas {
   position: absolute;
+
   inset: 0;
+
+  width: 100%;
+  height: 100%;
+
   z-index: 0;
 
-  overflow: hidden;
   pointer-events: auto;
-
-  --mouse-x: 50%;
-  --mouse-y: 50%;
-
-  mask-image: linear-gradient(
-    to bottom,
-    transparent 0%,
-    black 14%,
-    black 86%,
-    transparent 100%
-  );
-}
-
-/* CAPAS */
-
-.grainient-layer {
-  position: absolute;
-  inset: -25%;
-
-  width: 150%;
-  height: 150%;
-
-  filter: blur(65px);
-
-  will-change: transform;
-}
-
-/* ROSA, VIOLETA Y CELESTE */
-
-.layer-one {
-  background:
-    radial-gradient(
-      ellipse at 25% 40%,
-      #FF9FFC 0%,
-      transparent 48%
-    ),
-    radial-gradient(
-      ellipse at 75% 35%,
-      #5227FF 0%,
-      transparent 50%
-    ),
-    radial-gradient(
-      ellipse at 50% 75%,
-      #B497CF 0%,
-      transparent 55%
-    );
-
-  animation: grainient-flow-one 22s ease-in-out infinite alternate;
-}
-
-/* SEGUNDA CAPA */
-
-.layer-two {
-  background:
-    radial-gradient(
-      ellipse at var(--mouse-x) var(--mouse-y),
-      rgba(255, 80, 210, 0.65) 0%,
-      transparent 45%
-    ),
-    radial-gradient(
-      ellipse at 80% 75%,
-      rgba(0, 210, 255, 0.65) 0%,
-      transparent 48%
-    ),
-    radial-gradient(
-      ellipse at 15% 80%,
-      rgba(135, 50, 255, 0.7) 0%,
-      transparent 50%
-    );
-
-  opacity: 0.8;
-
-  animation: grainient-flow-two 18s ease-in-out infinite alternate;
-}
-
-/* LUZ DEL CURSOR */
-
-.grainient-cursor {
-  position: absolute;
-  inset: 0;
-
-  background: radial-gradient(
-    ellipse 35% 40% at var(--mouse-x) var(--mouse-y),
-    rgba(255, 255, 255, 0.12),
-    transparent 100%
-  );
-
-  pointer-events: none;
-}
-
-/* TEXTURA GRANULADA */
-
-.grainient-noise {
-  position: absolute;
-  inset: 0;
-
-  opacity: 0.16;
-  pointer-events: none;
-
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.45'/%3E%3C/svg%3E");
-
-  mix-blend-mode: soft-light;
-}
-
-/* MOVIMIENTO */
-
-@keyframes grainient-flow-one {
-  0% {
-    transform: translate(-3%, -2%) scale(1);
-  }
-
-  50% {
-    transform: translate(2%, 3%) scale(1.08);
-  }
-
-  100% {
-    transform: translate(-1%, 1%) scale(1.04);
-  }
-}
-
-@keyframes grainient-flow-two {
-  0% {
-    transform: translate(3%, 2%) scale(1.05);
-  }
-
-  50% {
-    transform: translate(-3%, -2%) scale(1.12);
-  }
-
-  100% {
-    transform: translate(2%, -3%) scale(1);
-  }
 }
 
 /* CONTENIDO */
 
 .web-projects-content {
   position: relative;
+
   z-index: 1;
 
   width: 100%;
@@ -188,7 +69,7 @@
   font-size: clamp(28px, 4vw, 48px);
   font-weight: 800;
   margin: 0;
-  color: white;
+  color: #ffffff;
 }
 
 /* GRID */
@@ -237,6 +118,8 @@
     filter 0.45s ease;
 }
 
+/* ANIMACION */
+
 .web-project:hover {
   transform: translateY(-8px);
 }
@@ -248,6 +131,7 @@
 /* TABLETS */
 
 @media (max-width: 800px) {
+
   .web-projects {
     padding: 100px 6%;
   }
@@ -261,14 +145,12 @@
     height: 150px;
   }
 
-  .grainient-layer {
-    filter: blur(45px);
-  }
 }
 
 /* CELULARES */
 
 @media (max-width: 550px) {
+
   .web-projects {
     min-height: 100vh;
     padding: 90px 8%;
@@ -288,15 +170,4 @@
     height: 150px;
   }
 
-  .grainient-layer {
-    filter: blur(35px);
-  }
-}
-
-/* ACCESIBILIDAD */
-
-@media (prefers-reduced-motion: reduce) {
-  .grainient-layer {
-    animation: none;
-  }
 }
