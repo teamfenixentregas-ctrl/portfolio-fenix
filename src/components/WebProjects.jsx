@@ -19,7 +19,7 @@ const proyectos = [
   }
 ];
 
-function ParticleRays() {
+function GradientASCII() {
   const canvasRef = useRef(null);
 
   useEffect(() => {
@@ -28,22 +28,23 @@ function ParticleRays() {
 
     if (!ctx) return;
 
-    let animationFrame;
-    let particles = [];
+    const characters = ' .:-=+*#%@';
+    const mouse = { x: -1000, y: -1000 };
+
     let width = 0;
     let height = 0;
-    let lastTime = 0;
+    let animationFrame;
+    let frame = 0;
+    let visible = true;
 
-    const rayCount = 30;
-    const spread = 2.2;
-    const speed = 0.3;
-    const particleSize = 0.9;
+    const cellWidth = 9;
+    const cellHeight = 13;
 
     const reducedMotion = window.matchMedia(
       '(prefers-reduced-motion: reduce)'
     ).matches;
 
-    const resizeCanvas = () => {
+    const resize = () => {
       const rect = canvas.getBoundingClientRect();
 
       width = rect.width;
@@ -56,155 +57,160 @@ function ParticleRays() {
 
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-      const isMobile = width < 650;
-
-      const particleCount = isMobile ? 4000 : 15000;
-
-      particles = Array.from(
-        { length: particleCount },
-        () => {
-          const angle = -Math.PI / 2 +
-            (Math.random() - 0.5) * spread;
-
-          const distance = Math.random() * Math.max(width, height);
-
-          return {
-            angle,
-            distance,
-            size: Math.random() * particleSize + 0.2,
-            alpha: Math.random() * 0.7 + 0.2,
-            speed: Math.random() * 0.7 + 0.3
-          };
-        }
-      );
+      ctx.font = '10px monospace';
+      ctx.textBaseline = 'top';
     };
 
-    const drawRays = () => {
-      const originX = width / 2;
-      const originY = height * 0.95;
+    const handleMouseMove = (event) => {
+      const rect = canvas.getBoundingClientRect();
 
-      ctx.save();
-
-      ctx.globalCompositeOperation = 'screen';
-
-      for (let i = 0; i < rayCount; i++) {
-        const angle =
-          -Math.PI / 2 +
-          ((i / (rayCount - 1)) - 0.5) * spread;
-
-        const endX = originX + Math.cos(angle) * height * 1.8;
-        const endY = originY + Math.sin(angle) * height * 1.8;
-
-        const gradient = ctx.createLinearGradient(
-          originX,
-          originY,
-          endX,
-          endY
-        );
-
-        gradient.addColorStop(0, 'rgba(211, 230, 255, 0.12)');
-        gradient.addColorStop(0.35, 'rgba(211, 230, 255, 0.055)');
-        gradient.addColorStop(1, 'rgba(211, 230, 255, 0)');
-
-        ctx.beginPath();
-        ctx.moveTo(originX, originY);
-        ctx.lineTo(endX, endY);
-
-        ctx.strokeStyle = gradient;
-        ctx.lineWidth = 2.5;
-        ctx.stroke();
-      }
-
-      ctx.restore();
+      mouse.x = event.clientX - rect.left;
+      mouse.y = event.clientY - rect.top;
     };
 
-    const drawParticles = (delta) => {
-      const originX = width / 2;
-      const originY = height * 0.95;
-
-      ctx.save();
-
-      ctx.globalCompositeOperation = 'screen';
-
-      for (const particle of particles) {
-        const angle = particle.angle;
-
-        const x =
-          originX + Math.cos(angle) * particle.distance;
-
-        const y =
-          originY + Math.sin(angle) * particle.distance;
-
-        const alpha =
-          particle.alpha *
-          Math.max(0, 1 - particle.distance / (height * 1.8));
-
-        if (alpha > 0.01) {
-          ctx.beginPath();
-
-          ctx.arc(
-            x,
-            y,
-            particle.size,
-            0,
-            Math.PI * 2
-          );
-
-          ctx.fillStyle = `rgba(255, 255, 255, ${alpha})`;
-          ctx.fill();
-        }
-
-        if (!reducedMotion) {
-          particle.distance +=
-            speed * particle.speed * delta * 0.06;
-        }
-
-        if (particle.distance > height * 1.8) {
-          particle.distance = Math.random() * 35;
-
-          particle.angle =
-            -Math.PI / 2 +
-            (Math.random() - 0.5) * spread;
-
-          particle.alpha = Math.random() * 0.7 + 0.2;
-        }
-      }
-
-      ctx.restore();
+    const handleMouseLeave = () => {
+      mouse.x = -1000;
+      mouse.y = -1000;
     };
 
-    const draw = (time = 0) => {
-      const delta = lastTime
-        ? Math.min(time - lastTime, 32)
-        : 16;
-
-      lastTime = time;
+    const draw = () => {
+      if (!visible) return;
 
       ctx.clearRect(0, 0, width, height);
 
-      drawRays();
-      drawParticles(delta);
+      const time = reducedMotion ? 0 : frame * 0.012;
+
+      for (let y = 0; y < height; y += cellHeight) {
+        for (let x = 0; x < width; x += cellWidth) {
+
+          const nx = x / width;
+          const ny = y / height;
+
+          // Centros de luz
+
+          const glow1 = Math.exp(
+            -(
+              Math.pow((nx - 0.3) * 2.2, 2) +
+              Math.pow((ny - 0.45) * 2.5, 2)
+            )
+          );
+
+          const glow2 = Math.exp(
+            -(
+              Math.pow((nx - 0.75) * 2.5, 2) +
+              Math.pow((ny - 0.6) * 2.2, 2)
+            )
+          );
+
+          const glow3 = Math.exp(
+            -(
+              Math.pow((nx - 0.5) * 2.8, 2) +
+              Math.pow((ny - 0.9) * 2.5, 2)
+            )
+          );
+
+          let intensity = Math.min(
+            1,
+            glow1 * 0.9 +
+            glow2 * 0.8 +
+            glow3 * 0.6
+          );
+
+          // Movimiento del cursor
+
+          const mouseDistance = Math.hypot(
+            x - mouse.x,
+            y - mouse.y
+          );
+
+          const mouseEffect = Math.max(
+            0,
+            1 - mouseDistance / 150
+          );
+
+          intensity = Math.min(
+            1,
+            intensity + mouseEffect * 0.8
+          );
+
+          // Variación animada
+
+          const variation = reducedMotion
+            ? 0
+            : Math.sin(x * 0.025 + y * 0.02 + time) * 0.08;
+
+          intensity = Math.max(
+            0,
+            Math.min(1, intensity + variation)
+          );
+
+          const charIndex = Math.floor(
+            intensity * (characters.length - 1)
+          );
+
+          const char = characters[charIndex];
+
+          if (intensity < 0.04) continue;
+
+          // Degradado de colores
+
+          const red = Math.round(30 + intensity * 65);
+          const green = Math.round(55 + intensity * 145);
+          const blue = Math.round(100 + intensity * 155);
+
+          ctx.fillStyle = `rgba(${red}, ${green}, ${blue}, ${intensity * 0.85})`;
+
+          ctx.fillText(char, x, y);
+        }
+      }
 
       if (!reducedMotion) {
+        frame++;
         animationFrame = requestAnimationFrame(draw);
       }
     };
 
-    resizeCanvas();
+    const observer = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+
+      if (visible) {
+        if (!reducedMotion) {
+          cancelAnimationFrame(animationFrame);
+          animationFrame = requestAnimationFrame(draw);
+        } else {
+          draw();
+        }
+      } else {
+        cancelAnimationFrame(animationFrame);
+      }
+    });
+
+    resize();
+
+    observer.observe(canvas);
+
+    canvas.addEventListener('mousemove', handleMouseMove);
+    canvas.addEventListener('mouseleave', handleMouseLeave);
+
     draw();
 
-    window.addEventListener('resize', resizeCanvas);
+    window.addEventListener('resize', resize);
 
     return () => {
       cancelAnimationFrame(animationFrame);
-      window.removeEventListener('resize', resizeCanvas);
+      observer.disconnect();
+
+      canvas.removeEventListener('mousemove', handleMouseMove);
+      canvas.removeEventListener('mouseleave', handleMouseLeave);
+
+      window.removeEventListener('resize', resize);
     };
   }, []);
 
   return (
     <canvas
       ref={canvasRef}
-      className="particle-rays-canvas"
+      className="gradient-ascii-canvas"
       aria-hidden="true"
     />
   );
@@ -214,9 +220,9 @@ function WebProjects() {
   return (
     <section className="web-projects" id="proyectos-web">
 
-      {/* FONDO ANIMADO */}
+      {/* FONDO GRADIENT ASCII */}
 
-      <ParticleRays />
+      <GradientASCII />
 
       {/* CONTENIDO */}
 
