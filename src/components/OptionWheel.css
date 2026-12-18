@@ -1,8 +1,8 @@
 .adoption-section {
   min-height: 100vh;
   width: 100%;
-  background: #080808;
-  color: #ffffff;
+  background: #ffffff;
+  color: #080808;
   display: grid;
   grid-template-columns: 1fr 1fr;
   align-items: center;
@@ -47,7 +47,7 @@
   font-weight: 700;
   letter-spacing: 1px;
 
-  color: #ffffff;
+  color: #080808;
   opacity: var(--opacity);
 
   transform:
@@ -69,7 +69,7 @@
 
 .wheel-item.active {
   opacity: 1;
-  color: #ffffff;
+  color: #080808;
   font-size: 44px;
   font-weight: 800;
 
@@ -95,7 +95,7 @@
   top: 0;
   background: linear-gradient(
     to bottom,
-    #080808,
+    #ffffff,
     transparent
   );
 }
@@ -104,7 +104,7 @@
   bottom: 0;
   background: linear-gradient(
     to top,
-    #080808,
+    #ffffff,
     transparent
   );
 }
@@ -121,7 +121,7 @@
   font-size: 12px;
   letter-spacing: 4px;
   font-weight: 700;
-  color: #999999;
+  color: #777777;
   margin-bottom: 25px;
 }
 
@@ -130,16 +130,17 @@
   line-height: 1.08;
   font-weight: 800;
   margin: 0 0 25px;
+  color: #080808;
 }
 
 .adoption-info h2 span {
-  color: #999999;
+  color: #777777;
 }
 
 .adoption-info p {
   font-size: 16px;
   line-height: 1.8;
-  color: #aaaaaa;
+  color: #555555;
   max-width: 440px;
   margin: 0;
 }
