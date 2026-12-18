@@ -173,13 +173,48 @@ function GradientASCII() {
 
           const char = characters[charIndex];
 
-          // DEGRADADO AZUL Y CELESTE
+          // DEGRADADO DOPAMINICO
 
-          const red = Math.round(167 + intensity * 66);
-          const green = Math.round(139 + intensity * 76);
-          const blue = Math.round(250 + intensity * 5);
+          const colorPosition = (x / width);
 
-          ctx.fillStyle = `rgba(${red}, ${green}, ${blue}, ${intensity * 0.85})`;
+          let red;
+          let green;
+          let blue;
+
+          if (colorPosition < 0.33) {
+            // Violeta a fucsia
+
+            const t = colorPosition / 0.33;
+
+            red = 167 + t * 88;
+            green = 139 - t * 105;
+            blue = 250 - t * 20;
+
+          } else if (colorPosition < 0.66) {
+            // Fucsia a rosa
+
+            const t = (colorPosition - 0.33) / 0.33;
+
+            red = 255;
+            green = 34 + t * 100;
+            blue = 230 + t * 25;
+
+          } else {
+            // Rosa a celeste
+
+            const t = (colorPosition - 0.66) / 0.34;
+
+            red = 255 - t * 105;
+            green = 134 + t * 90;
+            blue = 255;
+          }
+
+          ctx.fillStyle = `rgba(
+            ${Math.round(red)},
+            ${Math.round(green)},
+            ${Math.round(blue)},
+            ${intensity * 0.95}
+          )`;
 
           ctx.fillText(char, x, y);
         }
