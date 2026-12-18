@@ -28,6 +28,9 @@ function GradientASCII() {
 
     if (!ctx) return;
 
+    // Detectar toda la sección
+    const section = canvas.parentElement;
+
     const characters = ' .:-=+*#%@';
 
     const mouse = { x: -1000, y: -1000 };
@@ -61,6 +64,8 @@ function GradientASCII() {
       ctx.font = '10px monospace';
       ctx.textBaseline = 'top';
     };
+
+    // INTERACCION CON TODA LA SECCION
 
     const handleMouseMove = (event) => {
       const rect = canvas.getBoundingClientRect();
@@ -163,7 +168,7 @@ function GradientASCII() {
             Math.min(1, intensity + variation * edgeFade)
           );
 
-          // SE OCULTAN LOS CARACTERES MUY DEBILES
+          // OCULTAR CARACTERES DEBILES
 
           if (intensity < 0.035) continue;
 
@@ -191,6 +196,8 @@ function GradientASCII() {
       }
     };
 
+    // DETECTAR VISIBILIDAD
+
     const observer = new IntersectionObserver(([entry]) => {
       visible = entry.isIntersecting;
 
@@ -210,8 +217,10 @@ function GradientASCII() {
 
     observer.observe(canvas);
 
-    canvas.addEventListener('mousemove', handleMouseMove);
-    canvas.addEventListener('mouseleave', handleMouseLeave);
+    // ESCUCHAR EL MOUSE EN TODA LA SECCION
+
+    section.addEventListener('mousemove', handleMouseMove);
+    section.addEventListener('mouseleave', handleMouseLeave);
 
     draw();
 
@@ -221,8 +230,8 @@ function GradientASCII() {
       cancelAnimationFrame(animationFrame);
       observer.disconnect();
 
-      canvas.removeEventListener('mousemove', handleMouseMove);
-      canvas.removeEventListener('mouseleave', handleMouseLeave);
+      section.removeEventListener('mousemove', handleMouseMove);
+      section.removeEventListener('mouseleave', handleMouseLeave);
 
       window.removeEventListener('resize', resize);
     };
