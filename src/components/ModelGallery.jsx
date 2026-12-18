@@ -93,9 +93,9 @@ function ModelGallery() {
 
           <div className="model-tv-screen">
 
-            {/* VIDEO CON EFECTO DE CAMBIO DE CANAL */}
+            {/* VIDEO CON TRANSICION SUAVE */}
 
-            <AnimatePresence mode="sync">
+            <AnimatePresence mode="wait">
               <motion.video
                 key={active}
                 src={`/360_${modelos[active]}.mp4`}
@@ -108,44 +108,24 @@ function ModelGallery() {
 
                 initial={{
                   opacity: 0,
-                  scaleY: 0.01,
-                  scaleX: 0.8,
-                  filter: 'brightness(5)'
+                  scale: 0.96
                 }}
 
                 animate={{
                   opacity: 1,
-                  scaleY: 1,
-                  scaleX: 1,
-                  filter: 'brightness(1)'
+                  scale: 1
                 }}
 
                 exit={{
                   opacity: 0,
-                  scaleY: 0.01,
-                  scaleX: 0.8,
-                  filter: 'brightness(5)'
+                  scale: 0.96
                 }}
 
                 transition={{
-                  duration: 0.15,
-                  ease: 'easeOut'
+                  duration: 0.3
                 }}
 
                 onClick={() => setSelected(active)}
-              />
-            </AnimatePresence>
-
-            {/* INTERFERENCIA DE TELEVISOR */}
-
-            <AnimatePresence mode="sync">
-              <motion.div
-                key={`static-${active}`}
-                className="model-tv-transition"
-                initial={{ opacity: 0 }}
-                animate={{ opacity: [0, 1, 0] }}
-                exit={{ opacity: 0 }}
-                transition={{ duration: 0.25 }}
               />
             </AnimatePresence>
 
