@@ -29,6 +29,7 @@ function GradientASCII() {
     if (!ctx) return;
 
     const characters = ' .:-=+*#%@';
+
     const mouse = { x: -1000, y: -1000 };
 
     let width = 0;
@@ -80,43 +81,61 @@ function GradientASCII() {
 
       const time = reducedMotion ? 0 : frame * 0.012;
 
+      // CENTRO DEL EFECTO
+
+      const centerX = width / 2;
+      const centerY = height / 2;
+
       for (let y = 0; y < height; y += cellHeight) {
         for (let x = 0; x < width; x += cellWidth) {
 
-          const nx = x / width;
-          const ny = y / height;
+          // DISTANCIA AL CENTRO
 
-          // Centros de luz
+          const nx = (x - centerX) / (width * 0.5);
+          const ny = (y - centerY) / (height * 0.5);
+
+          // ZONAS DE LUZ CENTRALES
 
           const glow1 = Math.exp(
-            -(
-              Math.pow((nx - 0.3) * 2.2, 2) +
-              Math.pow((ny - 0.45) * 2.5, 2)
-            )
+            -(nx * nx * 3.5 + ny * ny * 4)
           );
 
           const glow2 = Math.exp(
             -(
-              Math.pow((nx - 0.75) * 2.5, 2) +
-              Math.pow((ny - 0.6) * 2.2, 2)
+              Math.pow((nx - 0.3) * 2.2, 2) +
+              Math.pow((ny + 0.1) * 2.5, 2)
             )
           );
 
           const glow3 = Math.exp(
             -(
-              Math.pow((nx - 0.5) * 2.8, 2) +
-              Math.pow((ny - 0.9) * 2.5, 2)
+              Math.pow((nx + 0.3) * 2.2, 2) +
+              Math.pow((ny - 0.1) * 2.5, 2)
             )
           );
 
           let intensity = Math.min(
             1,
-            glow1 * 0.9 +
-            glow2 * 0.8 +
-            glow3 * 0.6
+            glow1 * 0.55 +
+            glow2 * 0.3 +
+            glow3 * 0.3
           );
 
-          // Movimiento del cursor
+          // DESVANECIMIENTO HACIA LOS BORDES
+
+          const edgeDistance = Math.max(
+            Math.abs(nx),
+            Math.abs(ny)
+          );
+
+          const edgeFade = Math.pow(
+            Math.max(0, 1 - Math.pow(edgeDistance, 2)),
+            2.5
+          );
+
+          intensity *= edgeFade;
+
+          // INTERACCION CON EL CURSOR
 
           const mouseDistance = Math.hypot(
             x - mouse.x,
@@ -130,19 +149,23 @@ function GradientASCII() {
 
           intensity = Math.min(
             1,
-            intensity + mouseEffect * 0.8
+            intensity + mouseEffect * 0.5
           );
 
-          // Variación animada
+          // ANIMACION SUAVE
 
           const variation = reducedMotion
             ? 0
-            : Math.sin(x * 0.025 + y * 0.02 + time) * 0.08;
+            : Math.sin(x * 0.025 + y * 0.02 + time) * 0.05;
 
           intensity = Math.max(
             0,
-            Math.min(1, intensity + variation)
+            Math.min(1, intensity + variation * edgeFade)
           );
+
+          // SE OCULTAN LOS CARACTERES MUY DEBILES
+
+          if (intensity < 0.035) continue;
 
           const charIndex = Math.floor(
             intensity * (characters.length - 1)
@@ -150,9 +173,7 @@ function GradientASCII() {
 
           const char = characters[charIndex];
 
-          if (intensity < 0.04) continue;
-
-          // Degradado de colores
+          // DEGRADADO AZUL Y CELESTE
 
           const red = Math.round(30 + intensity * 65);
           const green = Math.round(55 + intensity * 145);
@@ -220,11 +241,7 @@ function WebProjects() {
   return (
     <section className="web-projects" id="proyectos-web">
 
-      {/* FONDO GRADIENT ASCII */}
-
       <GradientASCII />
-
-      {/* CONTENIDO */}
 
       <div className="web-projects-content">
 
