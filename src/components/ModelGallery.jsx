@@ -95,7 +95,7 @@ function ModelGallery() {
 
             {/* VIDEO CON EFECTO DE CAMBIO DE CANAL */}
 
-            <AnimatePresence mode="wait">
+            <AnimatePresence mode="sync">
               <motion.video
                 key={active}
                 src={`/360_${modelos[active]}.mp4`}
@@ -128,8 +128,8 @@ function ModelGallery() {
                 }}
 
                 transition={{
-                  duration: 0.35,
-                  ease: 'easeInOut'
+                  duration: 0.15,
+                  ease: 'easeOut'
                 }}
 
                 onClick={() => setSelected(active)}
@@ -138,14 +138,14 @@ function ModelGallery() {
 
             {/* INTERFERENCIA DE TELEVISOR */}
 
-            <AnimatePresence mode="wait">
+            <AnimatePresence mode="sync">
               <motion.div
                 key={`static-${active}`}
                 className="model-tv-transition"
                 initial={{ opacity: 0 }}
                 animate={{ opacity: [0, 1, 0] }}
                 exit={{ opacity: 0 }}
-                transition={{ duration: 0.5 }}
+                transition={{ duration: 0.25 }}
               />
             </AnimatePresence>
 
