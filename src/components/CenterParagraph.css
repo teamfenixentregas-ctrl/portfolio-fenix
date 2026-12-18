@@ -4,8 +4,8 @@
   min-height: 65vh;
   width: 100%;
 
-  background: #080808;
-  color: #ffffff;
+  background: #ffffff;
+  color: #080808;
 
   display: flex;
   justify-content: center;
@@ -24,7 +24,7 @@
   line-height: 1.5;
   letter-spacing: -0.5px;
 
-  color: #ffffff;
+  color: #080808;
 }
 
 /* CELULARES */
