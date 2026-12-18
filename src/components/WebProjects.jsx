@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useRef } from 'react';
 import './WebProjects.css';
 
 const proyectos = [
@@ -19,256 +19,54 @@ const proyectos = [
   }
 ];
 
-function GradientASCII() {
-  const canvasRef = useRef(null);
-
-  useEffect(() => {
-    const canvas = canvasRef.current;
-    const ctx = canvas.getContext('2d');
-
-    if (!ctx) return;
-
-    const characters = ' .:-=+*#%@';
-
-    const mouse = { x: -1000, y: -1000 };
-
-    let width = 0;
-    let height = 0;
-    let animationFrame;
-    let frame = 0;
-    let visible = true;
-
-    const cellWidth = 9;
-    const cellHeight = 13;
-
-    const reducedMotion = window.matchMedia(
-      '(prefers-reduced-motion: reduce)'
-    ).matches;
-
-    const resize = () => {
-      const rect = canvas.getBoundingClientRect();
-
-      width = rect.width;
-      height = rect.height;
-
-      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
-
-      canvas.width = width * dpr;
-      canvas.height = height * dpr;
-
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-
-      ctx.font = '10px monospace';
-      ctx.textBaseline = 'top';
-    };
-
-    const handleMouseMove = (event) => {
-      const rect = canvas.getBoundingClientRect();
-
-      mouse.x = event.clientX - rect.left;
-      mouse.y = event.clientY - rect.top;
-    };
-
-    const handleMouseLeave = () => {
-      mouse.x = -1000;
-      mouse.y = -1000;
-    };
-
-    const draw = () => {
-      if (!visible) return;
-
-      ctx.clearRect(0, 0, width, height);
-
-      const time = reducedMotion ? 0 : frame * 0.012;
-
-      // CENTRO DEL EFECTO
-
-      const centerX = width / 2;
-      const centerY = height / 2;
-
-      for (let y = 0; y < height; y += cellHeight) {
-        for (let x = 0; x < width; x += cellWidth) {
-
-          // DISTANCIA AL CENTRO
-
-          const nx = (x - centerX) / (width * 0.5);
-          const ny = (y - centerY) / (height * 0.5);
-
-          // ZONAS DE LUZ CENTRALES
-
-          const glow1 = Math.exp(
-            -(nx * nx * 3.5 + ny * ny * 4)
-          );
-
-          const glow2 = Math.exp(
-            -(
-              Math.pow((nx - 0.3) * 2.2, 2) +
-              Math.pow((ny + 0.1) * 2.5, 2)
-            )
-          );
-
-          const glow3 = Math.exp(
-            -(
-              Math.pow((nx + 0.3) * 2.2, 2) +
-              Math.pow((ny - 0.1) * 2.5, 2)
-            )
-          );
-
-          let intensity = Math.min(
-            1,
-            glow1 * 0.55 +
-            glow2 * 0.3 +
-            glow3 * 0.3
-          );
-
-          // DESVANECIMIENTO HACIA LOS BORDES
-
-          const edgeDistance = Math.max(
-            Math.abs(nx),
-            Math.abs(ny)
-          );
-
-          const edgeFade = Math.pow(
-            Math.max(0, 1 - Math.pow(edgeDistance, 2)),
-            2.5
-          );
-
-          intensity *= edgeFade;
-
-          // INTERACCION CON EL CURSOR
-
-          const mouseDistance = Math.hypot(
-            x - mouse.x,
-            y - mouse.y
-          );
-
-          const mouseEffect = Math.max(
-            0,
-            1 - mouseDistance / 150
-          );
-
-          intensity = Math.min(
-            1,
-            intensity + mouseEffect * 0.5
-          );
-
-          // ANIMACION SUAVE
-
-          const variation = reducedMotion
-            ? 0
-            : Math.sin(x * 0.025 + y * 0.02 + time) * 0.05;
-
-          intensity = Math.max(
-            0,
-            Math.min(1, intensity + variation * edgeFade)
-          );
-
-          // SE OCULTAN LOS CARACTERES MUY DEBILES
-
-          if (intensity < 0.035) continue;
-
-          const charIndex = Math.floor(
-            intensity * (characters.length - 1)
-          );
-
-          const char = characters[charIndex];
-
-          // DEGRADADO DOPAMINICO
-
-          const colorPosition = (x / width);
-
-          let red;
-          let green;
-          let blue;
-
-          if (colorPosition < 0.33) {
-            // Violeta a fucsia
-
-            const t = colorPosition / 0.33;
-
-            red = 167 + t * 88;
-            green = 139 - t * 105;
-            blue = 250 - t * 20;
-
-          } else if (colorPosition < 0.66) {
-            // Fucsia a rosa
-
-            const t = (colorPosition - 0.33) / 0.33;
-
-            red = 255;
-            green = 34 + t * 100;
-            blue = 230 + t * 25;
-
-          } else {
-            // Rosa a celeste
-
-            const t = (colorPosition - 0.66) / 0.34;
-
-            red = 255 - t * 105;
-            green = 134 + t * 90;
-            blue = 255;
-          }
-
-          ctx.fillStyle = `rgba(
-            ${Math.round(red)},
-            ${Math.round(green)},
-            ${Math.round(blue)},
-            ${intensity * 0.95}
-          )`;
-
-          ctx.fillText(char, x, y);
-        }
-      }
-
-      if (!reducedMotion) {
-        frame++;
-        animationFrame = requestAnimationFrame(draw);
-      }
-    };
-
-    const observer = new IntersectionObserver(([entry]) => {
-      visible = entry.isIntersecting;
-
-      if (visible) {
-        if (!reducedMotion) {
-          cancelAnimationFrame(animationFrame);
-          animationFrame = requestAnimationFrame(draw);
-        } else {
-          draw();
-        }
-      } else {
-        cancelAnimationFrame(animationFrame);
-      }
-    });
-
-    resize();
-
-    observer.observe(canvas);
-
-    canvas.addEventListener('mousemove', handleMouseMove);
-    canvas.addEventListener('mouseleave', handleMouseLeave);
-
-    draw();
-
-    window.addEventListener('resize', resize);
-
-    return () => {
-      cancelAnimationFrame(animationFrame);
-      observer.disconnect();
-
-      canvas.removeEventListener('mousemove', handleMouseMove);
-      canvas.removeEventListener('mouseleave', handleMouseLeave);
-
-      window.removeEventListener('resize', resize);
-    };
-  }, []);
+function Grainient() {
+  const backgroundRef = useRef(null);
+
+  const handlePointerMove = (event) => {
+    const rect = event.currentTarget.getBoundingClientRect();
+
+    const x = ((event.clientX - rect.left) / rect.width) * 100;
+    const y = ((event.clientY - rect.top) / rect.height) * 100;
+
+    backgroundRef.current?.style.setProperty('--mouse-x', `${x}%`);
+    backgroundRef.current?.style.setProperty('--mouse-y', `${y}%`);
+  };
+
+  const resetPointer = () => {
+    backgroundRef.current?.style.setProperty('--mouse-x', '50%');
+    backgroundRef.current?.style.setProperty('--mouse-y', '50%');
+  };
 
   return (
-    <canvas
-      ref={canvasRef}
-      className="gradient-ascii-canvas"
+    <div
+      ref={backgroundRef}
+      className="grainient-background"
+      onPointerMove={handlePointerMove}
+      onPointerLeave={resetPointer}
       aria-hidden="true"
-    />
+    >
+      <div className="grainient-layer layer-one" />
+      <div className="grainient-layer layer-two" />
+      <div className="grainient-cursor" />
+
+      <svg className="grainient-noise" aria-hidden="true">
+        <filter id="grainient-noise-filter">
+          <feTurbulence
+            type="fractalNoise"
+            baseFrequency="0.85"
+            numOctaves="3"
+            stitchTiles="stitch"
+          />
+        </filter>
+
+        <rect
+          width="100%"
+          height="100%"
+          filter="url(#grainient-noise-filter)"
+          opacity="0.22"
+        />
+      </svg>
+    </div>
   );
 }
 
@@ -276,7 +74,11 @@ function WebProjects() {
   return (
     <section className="web-projects" id="proyectos-web">
 
-      <GradientASCII />
+      {/* FONDO GRAINIENT */}
+
+      <Grainient />
+
+      {/* CONTENIDO */}
 
       <div className="web-projects-content">
 
