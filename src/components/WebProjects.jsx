@@ -4,17 +4,17 @@ import './WebProjects.css';
 const proyectos = [
   {
     nombre: 'Elena Vargas',
-    logo: '/logo_1.webp',
+    logo: '/logo_1.png',
     url: 'https://focal-phi-six.vercel.app/'
   },
   {
     nombre: 'Cerro Alto',
-    logo: '/logo_2.webp',
+    logo: '/logo_2.png',
     url: 'https://coffee-landing-page-coral.vercel.app/'
   },
   {
     nombre: 'Luz Pampeana',
-    logo: '/logo_3.webp',
+    logo: '/logo_3.png',
     url: 'http://v0-luz-pampeana.vercel.app/'
   }
 ];
