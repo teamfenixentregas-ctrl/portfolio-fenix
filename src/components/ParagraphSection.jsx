@@ -6,7 +6,7 @@ function ParagraphSection() {
       <p>
         Buscamos dar visibilidad a los animales del refugio
         y conseguir apoyo de diferentes lugares como marcas
-        o personas con sus donaciones monetarias o de alimentos.
+        o personas con sus donaciones.
       </p>
     </section>
   );
