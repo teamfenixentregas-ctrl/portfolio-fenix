@@ -2,16 +2,28 @@ import { useState, useEffect } from 'react';
 import './OptionWheel.css';
 
 const animales = [
-  'Luna',
-  'Milo',
-  'Nala',
-  'Simón',
-  'Mora',
-  'Coco',
-  'Nina',
+  'Tigre',
+  'Azabache',
+  'Félix',
+  'Magui',
   'León',
-  'Olivia',
-  'Toby'
+  'Ziva',
+  'Cocky',
+  'Bhaco',
+  'Polo',
+  'Alma',
+  'Ángel',
+  'Barby',
+  'Robin',
+  'Marley',
+  'Marilin',
+  'Lina',
+  'Jesús',
+  'Horacio',
+  'Choco',
+  'Chiqui',
+  'Bonita',
+  'Coca'
 ];
 
 function OptionWheel() {
