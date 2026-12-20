@@ -95,7 +95,7 @@
   top: 0;
   background: linear-gradient(
     to bottom,
-    #ffffff,
+    #faf3ad,
     transparent
   );
 }
@@ -104,7 +104,7 @@
   bottom: 0;
   background: linear-gradient(
     to top,
-    #ffffff,
+    #faf3ad,
     transparent
   );
 }
