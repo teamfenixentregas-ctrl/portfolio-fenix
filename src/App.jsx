@@ -166,22 +166,22 @@ function App() {
       {/* UNDECIMA SECCION - PARRAFO */}
 
   <ParagraphSection />
-
-      {/* DUODECIMA SECCION - RUEDA DE ADOPCIONES */}
-
-<OptionWheel />
-
-      {/* TRIGECIMA SECCION - ESPIRAL DE STICKERS */}
-
-  {/*<InfiniteSpiral />*/}
-
-      {/* TRIGECIMA SECCION - PUBLICACIONES REFUGIO */}
+      
+      {/* DUODECIMA SECCION - PUBLICACIONES REFUGIO */}
 
   <PublicationCarousel />
 
+      {/* SECCION EXTRA - ESPIRAL DE STICKERS */}
+
+  {/*<InfiniteSpiral />*/}
+
+      {/* TRIGECIMA SECCION - RUEDA DE ADOPCIONES */}
+
+<OptionWheel />
+
       {/* CUATRIGECIMA SECCION - CIERRE CAMPAÑA */}
 
-      <CenterParagraph />
+      {/*<CenterParagraph />*/}
 
       {/* ULTIMA SECCION - CIERRE PORTFOLIO */}
 
