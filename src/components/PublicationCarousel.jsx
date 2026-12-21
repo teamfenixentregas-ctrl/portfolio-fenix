@@ -48,11 +48,10 @@ function PublicationCarousel() {
         </h2>
 
         <p>
-          Cada publicación es una oportunidad para transmitir
-          un mensaje, conectar con las personas y construir
-          una identidad. Diseñamos piezas visuales que combinan
-          creatividad, estrategia y comunicación para generar
-          experiencias que no pasan desapercibidas.
+          Cada publicación es una oportunidad para conectar 
+          con las personas y construir una identidad para cada animal. 
+          Diseñamos piezas visuales que evitan el mostrar sus heridas y 
+          se enfocan en lo que los hacen únicos acompañado con el humor.
         </p>
 
       </div>
